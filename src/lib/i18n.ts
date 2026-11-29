@@ -42,11 +42,13 @@ export function projectPath(slug: string, locale: Locale): string {
 
 /**
  * Project documents published below a project page (ADR-014): the store-required privacy
- * policy, support and security pages. The key is the language-neutral file name in
- * `src/content/project-docs/`; the values are the localized URL segments.
+ * policy, terms of use, support and security pages. The key is the language-neutral file name
+ * in `src/content/project-docs/`; the values are the localized URL segments. A project only
+ * publishes the documents it has.
  */
 export const PROJECT_DOCS = {
   privacy: { tr: 'gizlilik', en: 'privacy' },
+  terms: { tr: 'kullanim-kosullari', en: 'terms' },
   support: { tr: 'destek', en: 'support' },
   security: { tr: 'guvenlik', en: 'security' },
 } as const satisfies Record<string, Record<Locale, string>>;

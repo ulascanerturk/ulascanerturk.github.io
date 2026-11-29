@@ -1,6 +1,6 @@
 # references/content_schema.md — Content Schema
 
-> Last updated: 2026-11-01 (content — Hoppala project page and store documents, ADR-014 addendum, content/projects/hoppala-pages)
+> Last updated: 2026-11-29 (content — Button Trick project page and store documents, `terms` type, ADR-014 second addendum, content/projects/button-trick-pages)
 > Source of truth for design: plans/. Content source: ulascanerturk.md. This file maps the CURRENT state.
 > Legend: [PLANNED — plan §] not implemented yet · [REVIEW NEEDED] unverified · [PLAN DRIFT] code ≠ plans
 
@@ -17,7 +17,7 @@ ulascanerturk.md (source, repo root, never published directly; Turkish)
   │      └──► src/data/profile.en.ts  English translation       ✅ (same facts; approved 2026-10-17)
   ├──► src/data/site.ts               site meta + `siteText.tr|en` (nav, UI text)  ✅ (title, §1, §10)
   ├──► src/data/projects.ts           project page UI text `tr|en` ✅ (labels only, no facts)
-  ├──► src/content/projects/*.md      Turkish project pages     ✅ (§6 "Lockbox", "Hoppala")
+  ├──► src/content/projects/*.md      Turkish project pages     ✅ (§6 "Lockbox", "Hoppala", "Button Trick")
   └──► src/content/projects/en/*.md   English project pages     ✅ (translation, same slug)
 ```
 
@@ -174,7 +174,7 @@ with `InvalidContentEntryDataError` (verified 2026-10-17 with a temporary file, 
 ### projectDocs (`src/content/project-docs`, glob loader) ✅ (`src/content.config.ts`, ADR-014)
 
 Store-required documents below a project page. `id` = `{slug}/{doc}` (Turkish) or
-`en/{slug}/{doc}` (English); `doc` ∈ `privacy` · `support` · `security` (`PROJECT_DOCS`,
+`en/{slug}/{doc}` (English); `doc` ∈ `privacy` · `terms` · `support` · `security` (`PROJECT_DOCS`,
 `src/lib/i18n.ts`; parsed by `splitDocEntryId`, which throws on any other shape).
 `loadProjectDocs` (`src/pages/_shared/projectDocs.ts`) fails the build when a document has no
 translation, its `updated` differs between the languages, its project is not published, or the
@@ -197,10 +197,15 @@ body — `ProjectDocLayout` renders "İletişim" / "Contact" from `src/data/proj
 | `hoppala/privacy` · `en/hoppala/privacy` | `/projeler/hoppala/gizlilik/` · `/en/projects/hoppala/privacy/` | tuzak-root `docs/yayina-hazirlik.md` §1.4 (retention), §5 (data inventory), §7.4; `docs/reklam-gelir-modeli.md` §1.3, §1.5 (AdMob consent, NPA for TR, rating T); tuzak-quiz `src/telemetry/runtime.ts`, `src/services/api.ts`, `src/app/settings.tsx`, `src/i18n/strings.ts` (menu names) — checked against the code 2026-11-01. Anchors `#veri-silme` / `#data-deletion` (Play data-deletion URL) | ✅ 2026-11-01 |
 | `hoppala/support` · `en/hoppala/support` | `/projeler/hoppala/destek/` · `/en/projects/hoppala/support/` | `docs/pazarlama/urun-ozeti.md` §2–§5 + settings screen (FAQ) | ✅ 2026-11-01 |
 | `hoppala/security` · `en/hoppala/security` | `/projeler/hoppala/guvenlik/` · `/en/projects/hoppala/security/` | `yayina-hazirlik.md` §1.5, §5 + app transport/credential code; same 7/90-day process as Lockbox | ✅ 2026-11-01 |
+| `button-trick/privacy` · `en/button-trick/privacy` | `/projeler/button-trick/gizlilik/` · `/en/projects/button-trick/privacy/` | button-trick-vault `store/store-privacy-declarations.md` (data inventory 1.0), `domains/domain-privacy.md`, `architecture.md` §17, ADR 0020 (ad director) and 0021 (consent); app `src/services/{ads,consent,scores}`, `src/ui/devMenu.ts`, `src/i18n/{tr,en}.ts` (menu names) — checked against the code 2026-11-29. Anchors `#veri-silme` / `#data-deletion` | ✅ 2026-11-29 |
+| `button-trick/terms` · `en/button-trick/terms` | `/projeler/button-trick/kullanim-kosullari/` · `/en/projects/button-trick/terms/` | `store/store-prerequisites.md` "Yasal metinler" (outline only) + store listing ad rules, fonts (OFL), ADR 0020/0021; text drafted by Claude, approved by the lead — not legal advice (legal review open in button-trick) | ✅ 2026-11-29 |
+| `button-trick/support` · `en/button-trick/support` | `/projeler/button-trick/destek/` · `/en/projects/button-trick/support/` | `store/store-prerequisites.md` (FAQ list); app settings screen strings, `src/i18n/index.ts` (language), `src/services/ads/rules.ts` (10 ad-free levels) | ✅ 2026-11-29 |
 
 These URLs are entered in App Store Connect / Play Console and hard-coded in the app
 (Lockbox `PRIVACY_POLICY_URLS`, Hoppala `tuzak-quiz/src/config/links.ts`) — never rename the slug
-or the segments. The documents name the
+or the segments. Button Trick's app opens `/projects/button-trick/{,privacy/,terms/,support/}`
+(`app/src/services/links.ts`); those paths are redirects to the English pages
+(`src/lib/redirects.ts`), and the store consoles get the document URLs directly. The documents name the
 algorithms (XChaCha20-Poly1305, Argon2id) like the store listing does; that is wider than the
 project page's "plan-level security" limit and is limited to these documents (lead, ADR-014).
 A change in the app's data handling updates these pages first, then the store privacy answers.
@@ -215,6 +220,18 @@ review pending in tuzak-root). Challenge wording assumes server-generated nickna
 policy and the security page must change first. Hosting is named as Microsoft Azure; no server
 IP, region or admin host is published.
 
+Button Trick documents (lead, 2026-11-29): the privacy policy covers **release 1.0 only** —
+in production the backend features (leaderboards, Daily/Survival, optional analytics, progress
+backup) are behind the dev menu (`DEV_MENU` false in production) and the app sends nothing to its
+own server; it names Google AdMob + UMP (consent form at first launch, non-personalized ads
+without an answered form, ATT on iOS via UMP, "Ayarlar → Gizlilik seçenekleri"), Expo Updates
+(IP, platform, runtime version, channel, random per-install `EAS-Client-ID`) and the on-device
+ad director (difficulty and ad-offer timing from play/ad history; never leaves the device) —
+disclosed in the privacy policy and the terms. The policy must be updated before any online
+feature is enabled. "Ads limited to 13+ content, gambling/dating blocked" depends on the AdMob
+blocking settings (button-trick `store-prerequisites` ^pre-admob-blocking). No security page
+(no server in 1.0); security reports go through the support page.
+
 ## Project Entries
 
 | Slug | Title | kind | status | featured | draft | Source | Approved |
@@ -223,6 +240,8 @@ IP, region or admin host is published.
 | `en/lockbox-mobile` | Lockbox — Offline Password Vault | `product` | `active` ("In active development") | ✅ (`order: 1`) | — | translation of `lockbox-mobile.md` (sections Problem · Solution · Technologies · My Role · Status) | ✅ 2026-10-17 (Faz 6) |
 | `hoppala` | Hoppala — Tuzak Quiz Oyunu | `product` | `active` (body: geliştirme aşamasında, mağaza yayını hazırlanıyor) | ✅ (`order: 2`) | — | `ulascanerturk.md` §6 "Hoppala"; tuzak-root `docs/pazarlama/urun-ozeti.md`, `docs/yayina-hazirlik.md` (public parts) | ✅ 2026-11-01 |
 | `en/hoppala` | Hoppala — Trick Quiz Game | `product` | `active` | ✅ (`order: 2`) | — | translation of `hoppala.md` | ✅ 2026-11-01 |
+| `button-trick` | Button Trick — Tek Butonlu Refleks Oyunu | `product` | `active` (body: geliştirme aşamasında, mağaza yayını hazırlanıyor) | ✅ (`order: 3`) | — | `ulascanerturk.md` §6 "Button Trick"; button-trick-vault `design/project-overview.md`, `store/store-shared-listing.md` (public parts) | ✅ 2026-11-29 |
+| `en/button-trick` | Button Trick — One-Button Reflex Game | `product` | `active` | ✅ (`order: 3`) | — | translation of `button-trick.md` | ✅ 2026-11-29 |
 
 Lockbox decisions (lead, 2026-10-17): title uses the store name "Lockbox" (store: "Lockbox -
 Password Vault"), slug stays `lockbox-mobile`; status wording "geliştirme aşamasında; App Store
@@ -240,6 +259,14 @@ English slogan); 1v1 Challenge and leaderboard mentioned as "ready, turned off i
 release"; AdMob named as the revenue model; no store `links` until published. When the app is
 published: add store `links`, update "Durum", `summary` and `ulascanerturk.md` §6 together.
 
+Button Trick decisions (lead, 2026-11-29): slug `button-trick`; cover = the Google Play feature
+graphic (`src/assets/projects/button-trick.png`, English `button-trick-en.png`, 1024×500); backend
+and admin panel mentioned as "in development, turned off in the first release"; AdMob named as the
+revenue model (10 ad-free levels, optional rewarded ads); no "same level for everyone" or
+"fair play" claim (the ad director adjusts difficulty); no store `links` until published. When
+the app is published: add store `links`, update "Durum", `summary` and `ulascanerturk.md` §6
+together.
+
 Out of scope (S1, 2026-10-17): Shifter Pro / Shifter Lite pages (covered in profile
 experience), "Diğer çalışma alanları" page (short list on profile), LockBox macOS.
 
@@ -253,6 +280,7 @@ gaps; no store link unless published; no repository link (no public remote).
 |---|---|---|---|---|
 | `public/og/default.png`, `public/apple-touch-icon.png` | share image, touch icon (see Share Images) | ✅ generated with `-strip`; chunks checked | own work (monogram + name) | `site.ogImage.alt` / decorative icon |
 | `src/assets/projects/hoppala.png`, `hoppala-en.png` (1200×630) | Hoppala cover + `og:image` (TR / EN) | ✅ `magick -strip`; chunks IHDR/IDAT/IEND only | own work (tuzak-root `design-system/web_assets/L2 og image`) | `coverAlt` in each entry (logo + slogan) |
+| `src/assets/projects/button-trick.png`, `button-trick-en.png` (1024×500) | Button Trick cover + `og:image` (TR / EN; `og:image` stays 1024 px wide) | ✅ `magick -strip`; chunks IHDR/IDAT/IEND only | own work (button-trick `store-assets/google-play/{tr,en}/feature-graphic.png`) | `coverAlt` in each entry (logo, slogan, button, prompt) |
 
 ## Never Published
 
@@ -260,8 +288,8 @@ gaps; no store link unless published; no repository link (no public remote).
   private e-mail and phone, address detail, full birth date, family, political ties,
   health, finance, ID/account numbers, server IP/SSH details, credentials, client
   contracts, commercial/technical information without sharing permission.
-- One approved exception: the public app-support address on the Lockbox and Hoppala project
-  documents only (ADR-014 + addendum; `references/methodology.md` → Documented Exceptions).
+- One approved exception: the public app-support address on the Lockbox, Hoppala and Button Trick
+  project documents only (ADR-014 + addenda; `references/methodology.md` → Documented Exceptions).
 
 ## How to Add a Project ✅ (plans/fazlar/faz-3-proje-sayfalari.md §2 task 9)
 

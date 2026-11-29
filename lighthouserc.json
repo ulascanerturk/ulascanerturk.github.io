@@ -9,12 +9,16 @@
         "http://localhost/projeler/lockbox-mobile/gizlilik/",
         "http://localhost/projeler/hoppala/",
         "http://localhost/projeler/hoppala/gizlilik/",
+        "http://localhost/projeler/button-trick/",
+        "http://localhost/projeler/button-trick/gizlilik/",
         "http://localhost/en/",
         "http://localhost/en/projects/",
         "http://localhost/en/projects/lockbox-mobile/",
         "http://localhost/en/projects/lockbox-mobile/privacy/",
         "http://localhost/en/projects/hoppala/",
         "http://localhost/en/projects/hoppala/privacy/",
+        "http://localhost/en/projects/button-trick/",
+        "http://localhost/en/projects/button-trick/privacy/",
         "http://localhost/404.html"
       ],
       "numberOfRuns": 3

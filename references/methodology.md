@@ -1,6 +1,6 @@
 # references/methodology.md — Methodology and Conventions
 
-> Last updated: 2026-10-17 (Faz 6 — chore/faz-6-maintenance)
+> Last updated: 2026-11-29 (content — Button Trick documents, app-link redirect exception — content/projects/button-trick-pages)
 > Source of truth for design: plans/. Content source: ulascanerturk.md. This file maps the CURRENT state.
 > Legend: [PLANNED — plan §] not implemented yet · [REVIEW NEEDED] unverified · [PLAN DRIFT] code ≠ plans
 
@@ -140,7 +140,8 @@ Rules not tied to config are enforced from Faz 1 onward.
 | Rule | Exception | Location | Reason | Approved |
 |---|---|---|---|---|
 | Tokens only (no hex outside `tokens.css`) | Hard-coded light-theme hex colors | `scripts/images/*.html` (share image + touch icon sources), `public/favicon.svg` | Self-contained image sources rendered to PNG; they mirror `tokens.css` | Faz 1 (favicon), Faz 4 plan approval 2026-10-17 |
-| Invariant 1 / S2 (no e-mail) — `test-lint` §6 a, b | Public app-support address `ulascanerturk@gmail.com` + `mailto:` | `src/data/projectDocs.ts › projectContacts` → rendered only by `ProjectDocLayout` on the twelve project document pages: Lockbox (`/projeler/lockbox-mobile/{gizlilik,destek,guvenlik}/`, `/en/projects/lockbox-mobile/{privacy,support,security}/`) and Hoppala (`/projeler/hoppala/{gizlilik,destek,guvenlik}/`, `/en/projects/hoppala/{privacy,support,security}/`) | App Store / Google Play require a public privacy and support contact (ADR-014). Profile, header/footer and JSON-LD still carry no e-mail (`profile.test.ts`). Any other hit is still a FAIL | lead, 2026-10-17; Hoppala 2026-11-01 |
+| Invariant 1 / S2 (no e-mail) — `test-lint` §6 a, b | Public app-support address `ulascanerturk@gmail.com` + `mailto:` | `src/data/projectDocs.ts › projectContacts` → rendered only by `ProjectDocLayout` on the project document pages: Lockbox (`/projeler/lockbox-mobile/{gizlilik,destek,guvenlik}/`, `/en/projects/lockbox-mobile/{privacy,support,security}/`), Hoppala (`/projeler/hoppala/{gizlilik,destek,guvenlik}/`, `/en/projects/hoppala/{privacy,support,security}/`) and Button Trick (`/projeler/button-trick/{gizlilik,kullanim-kosullari,destek}/`, `/en/projects/button-trick/{privacy,terms,support}/`) — eighteen pages | App Store / Google Play require a public privacy and support contact (ADR-014). Profile, header/footer and JSON-LD still carry no e-mail (`profile.test.ts`). Any other hit is still a FAIL | lead, 2026-10-17; Hoppala 2026-11-01; Button Trick 2026-11-29 |
+| Every page goes through `BaseLayout` (lang, description, one h1, CSP) — `check:dist` | Astro static redirect pages without layout | `/projects/button-trick/{,privacy/,terms/,support/}` (`src/lib/redirects.ts` → `astro.config.mjs` `redirects`) | URLs hard-coded in the Button Trick app (`app/src/services/links.ts`) are not localized routes; a meta refresh (0 s, `noindex`, canonical = target, no JS) keeps them working. `check:dist` checks them with `checkRedirect` (noindex + built internal target) and the sitemap filter drops them (ADR-014 second addendum) | lead, 2026-11-29 |
 
 ## Versions (verified 2026-10-17 — npm registry, nodejs.org dist index)
 

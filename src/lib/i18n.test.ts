@@ -25,7 +25,7 @@ describe('routes', () => {
   });
 
   it('puts project documents below the project page with localized segments (ADR-014)', () => {
-    expect(PROJECT_DOC_KEYS).toEqual(['privacy', 'support', 'security']);
+    expect(PROJECT_DOC_KEYS).toEqual(['privacy', 'terms', 'support', 'security']);
     expect(projectDocPath('lockbox-mobile', 'privacy', 'tr')).toBe(
       '/projeler/lockbox-mobile/gizlilik/',
     );
@@ -38,6 +38,10 @@ describe('routes', () => {
     expect(projectDocPath('lockbox-mobile', 'security', 'tr')).toBe(
       '/projeler/lockbox-mobile/guvenlik/',
     );
+    expect(projectDocPath('button-trick', 'terms', 'tr')).toBe(
+      '/projeler/button-trick/kullanim-kosullari/',
+    );
+    expect(projectDocPath('button-trick', 'terms', 'en')).toBe('/en/projects/button-trick/terms/');
   });
 
   it('detects the locale from the path', () => {
@@ -58,6 +62,7 @@ describe('translatePath', () => {
       ['/projeler/lockbox-mobile/gizlilik/', '/en/projects/lockbox-mobile/privacy/'],
       ['/projeler/lockbox-mobile/destek/', '/en/projects/lockbox-mobile/support/'],
       ['/projeler/lockbox-mobile/guvenlik/', '/en/projects/lockbox-mobile/security/'],
+      ['/projeler/button-trick/kullanim-kosullari/', '/en/projects/button-trick/terms/'],
     ] as const;
     for (const [tr, en] of pairs) {
       expect(translatePath(tr, 'en')).toBe(en);
@@ -79,6 +84,8 @@ describe('translatePath', () => {
       '/projeler/lockbox-mobile/gizlilik',
       '/projeler/lockbox-mobile/gizlilik/x/',
       '/projeler/Lockbox/gizlilik/',
+      '/projeler/button-trick/terms/',
+      '/projects/button-trick/privacy/',
     ]) {
       expect(translatePath(path, 'en')).toBeUndefined();
     }

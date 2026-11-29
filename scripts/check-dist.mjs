@@ -204,11 +204,29 @@ function checkAlternates(page, ctx, add) {
 }
 
 /**
+ * Checks a redirect page (Astro `redirects`, ADR-014 second addendum): a meta refresh with
+ * `noindex` that points to an internal page built in dist. It has no content, so the page
+ * checks below do not apply; `checkSite` still keeps it out of the sitemap (noindex).
+ */
+export function checkRedirect(path, page, ctx) {
+  const errors = [];
+  const add = (message) => errors.push(`${path}: ${message}`);
+  if (!/\bnoindex\b/.test(page.meta.robots ?? '')) add('redirect page is not noindex');
+  const target = /^\s*\d+\s*;\s*url=(.+)$/i.exec(page.httpEquiv.refresh)?.[1]?.trim();
+  if (!target) add(`unreadable meta refresh "${page.httpEquiv.refresh}"`);
+  else if (!target.startsWith('/') || target.startsWith('//'))
+    add(`redirect target is not an internal path (${target})`);
+  else if (!ctx.exists(target)) add(`redirect target ${target} is not built`);
+  return { errors, jsBytes: 0, indexable: false };
+}
+
+/**
  * Checks one page. `path` is the public URL path ("/projeler/"); `ctx.exists(urlPath)`
  * tells whether a URL path resolves to a file in dist; `ctx.readAsset(urlPath)`
  * returns a local script's bytes. Returns `{ errors, jsBytes }`.
  */
 export function checkPage(path, page, ctx) {
+  if (page.httpEquiv.refresh !== undefined) return checkRedirect(path, page, ctx);
   const errors = [];
   const add = (message) => errors.push(`${path}: ${message}`);
   const indexable = !/\bnoindex\b/.test(page.meta.robots ?? '');

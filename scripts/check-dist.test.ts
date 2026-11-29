@@ -165,6 +165,34 @@ describe('checkPage', () => {
   });
 });
 
+describe('checkPage — redirect pages (ADR-014, second addendum)', () => {
+  // Same shape as Astro's static redirect output (astro/dist/core/routing/3xx.js).
+  const redirect = (target: string, robots = '<meta name="robots" content="noindex">') =>
+    `<!doctype html>
+<title>Redirecting to: ${target}</title>
+<meta http-equiv="refresh" content="0;url=${target}">
+${robots}
+<link rel="canonical" href="${site}${target}">
+<body><a href="${target}">Redirecting to <code>${target}</code></a></body>`;
+
+  it('accepts a noindex meta refresh to a built internal page', () => {
+    const result = checkPage('/projects/x/', parsePage(redirect('/en/projects/')), ctx);
+    expect(result).toEqual({ errors: [], jsBytes: 0, indexable: false });
+  });
+
+  it('reports a missing target, an external target and a missing noindex', () => {
+    expect(errorsOf(redirect('/en/projects/x/'), '/projects/x/')).toEqual([
+      '/projects/x/: redirect target /en/projects/x/ is not built',
+    ]);
+    expect(errorsOf(redirect('https://example.com/'), '/projects/x/')).toEqual([
+      '/projects/x/: redirect target is not an internal path (https://example.com/)',
+    ]);
+    expect(errorsOf(redirect('/en/projects/', ''), '/projects/x/')).toEqual([
+      '/projects/x/: redirect page is not noindex',
+    ]);
+  });
+});
+
 describe('checkSite', () => {
   const page = (path: string, title: string, indexable = true) => ({
     path,

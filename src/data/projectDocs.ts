@@ -1,8 +1,8 @@
-// UI text and contact details for the project documents (ADR-014): privacy policy, support and
-// security pages that the App Store and Google Play listings link to. The documents themselves
-// live in src/content/project-docs/. Wording and the public support address approved by the
-// lead on 2026-10-17 (exception to S2 for these pages only); Hoppala added on 2026-11-01 with the
-// same address.
+// UI text and contact details for the project documents (ADR-014): privacy policy, terms of use,
+// support and security pages that the App Store and Google Play listings link to. The documents
+// themselves live in src/content/project-docs/. Wording and the public support address approved
+// by the lead on 2026-10-17 (exception to S2 for these pages only); Hoppala added on 2026-11-01
+// and Button Trick (with the terms of use) on 2026-11-29, both with the same address.
 import type { Locale, ProjectDocKey } from '@/lib/i18n';
 
 export interface ProjectContact {
@@ -29,12 +29,18 @@ export interface ProjectDocsText {
 export const projectContacts: Record<string, ProjectContact> = {
   'lockbox-mobile': { developer: 'Ulaşcan Ertürk', email: 'ulascanerturk@gmail.com' },
   hoppala: { developer: 'Ulaşcan Ertürk', email: 'ulascanerturk@gmail.com' },
+  'button-trick': { developer: 'Ulaşcan Ertürk', email: 'ulascanerturk@gmail.com' },
 };
 
 export const projectDocsText: Record<Locale, ProjectDocsText> = {
   tr: {
     sectionTitle: 'Gizlilik ve destek',
-    labels: { privacy: 'Gizlilik Politikası', support: 'Destek', security: 'Güvenlik' },
+    labels: {
+      privacy: 'Gizlilik Politikası',
+      terms: 'Kullanım Koşulları',
+      support: 'Destek',
+      security: 'Güvenlik',
+    },
     updatedLabel: 'Yürürlük tarihi',
     otherLanguage: 'Read in English',
     contactTitle: 'İletişim',
@@ -42,7 +48,12 @@ export const projectDocsText: Record<Locale, ProjectDocsText> = {
   },
   en: {
     sectionTitle: 'Privacy and support',
-    labels: { privacy: 'Privacy Policy', support: 'Support', security: 'Security' },
+    labels: {
+      privacy: 'Privacy Policy',
+      terms: 'Terms of Use',
+      support: 'Support',
+      security: 'Security',
+    },
     updatedLabel: 'Effective date',
     otherLanguage: 'Türkçe oku',
     contactTitle: 'Contact',

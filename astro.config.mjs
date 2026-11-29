@@ -3,6 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
 import { DEFAULT_LOCALE, LOCALES, LOCALE_META, alternatePaths } from './src/lib/i18n.ts';
+import { APP_LINK_REDIRECTS, isRedirectSource } from './src/lib/redirects.ts';
 
 const site = 'https://ulascanerturk.github.io';
 
@@ -20,13 +21,19 @@ export default defineConfig({
     locales: [...LOCALES],
     routing: { prefixDefaultLocale: false },
   },
-  // Sitemap (faz-4 §2 task 4, ADR-012): every built page except the 404;
-  // drafts are never built in production. Language alternates (faz-6 §2.1 task 5) come
+  // URLs already written into an app build redirect to the localized pages (ADR-014, second
+  // addendum). Static output: a meta-refresh page with `noindex` per source path.
+  redirects: { ...APP_LINK_REDIRECTS },
+  // Sitemap (faz-4 §2 task 4, ADR-012): every built page except the 404 and the app-link
+  // redirects; drafts are never built in production. Language alternates (faz-6 §2.1 task 5) come
   // from the route map in src/lib/i18n.ts — the integration's own `i18n` option only
   // pairs identical paths (/projeler/ ≠ /en/projects/).
   integrations: [
     sitemap({
-      filter: (page) => !new URL(page).pathname.startsWith('/404'),
+      filter: (page) => {
+        const { pathname } = new URL(page);
+        return !pathname.startsWith('/404') && !isRedirectSource(pathname);
+      },
       serialize: (item) => {
         const versions = alternatePaths(new URL(item.url).pathname);
         if (versions.length > 0) {

@@ -1,6 +1,6 @@
 # references/phase_progress.md — Phase Progress
 
-> Last updated: 2026-11-01 (content — Hoppala project page and store documents, ADR-014 addendum, content/projects/hoppala-pages)
+> Last updated: 2026-11-29 (content — Button Trick project page and store documents, ADR-014 second addendum, content/projects/button-trick-pages)
 > Source of truth for design: plans/. Content source: ulascanerturk.md. This file maps the CURRENT state.
 > Legend: [PLANNED — plan §] not implemented yet · [REVIEW NEEDED] unverified · [PLAN DRIFT] code ≠ plans
 
@@ -20,7 +20,7 @@ Overall: tasks 64/70 (+1 optional skipped; Faz 2 task 5 done in Faz 3 task 8; Fa
 
 | # | Question | Answer | Date | Decided by |
 |---|---|---|---|---|
-| S1 | Which projects get pages? | LockBox Mobile (no macOS); Shifter Pro/Lite in profile experience. Faz 3: page title "Lockbox" (store name), status "geliştirme aşamasında", security at plan level. **Hoppala** added 2026-11-01 (`hoppala`, ADR-014 addendum) | 2026-10-17, 2026-11-01 | lead |
+| S1 | Which projects get pages? | LockBox Mobile (no macOS); Shifter Pro/Lite in profile experience. Faz 3: page title "Lockbox" (store name), status "geliştirme aşamasında", security at plan level. **Hoppala** added 2026-11-01 (`hoppala`, ADR-014 addendum); **Button Trick** added 2026-11-29 (`button-trick`, ADR-014 second addendum) | 2026-10-17, 2026-11-01, 2026-11-29 | lead |
 | S2 | Contact channels besides GitHub? | GitHub + LinkedIn; no e-mail/phone — LinkedIn URL in `ulascanerturk.md` §10 (commit 578d8e0), used in header/footer | 2026-10-17 | lead |
 | S3 | Profile image? | Monogram (UE) SVG; no photo | 2026-10-17 | lead |
 | S4 | English version? | Yes, after v1 (Faz 6, `/en/`) | 2026-10-17 | lead |
@@ -42,7 +42,18 @@ for AdMob; `ulascanerturk.md` §6 "Hoppala" added. Lead decisions: e-mail `ulasc
 all features conditionally, app-ads.txt now. Gate: check 0, lint 0, Prettier clean, Vitest 104, build 21 pages,
 `check:dist` 0 errors (max JS 478 B), invariant scan only the documented e-mail exception, LHCI (13 URLs) all
 assertions passed — Hoppala pages 100/100/100/100. Not a phase task.
-Pending lead inputs: VoiceOver check (Faz 4 task 9); Lockbox and Hoppala store links once the apps are published
+Content update (2026-11-29, ADR-014 second addendum, `content/projects/button-trick-pages`): Button Trick project
+page (`/projeler/button-trick/`, `/en/projects/button-trick/`, cover = Play feature graphic) and privacy, terms of use
+and support pages in TR + EN (`/projeler/button-trick/{gizlilik,kullanim-kosullari,destek}/`,
+`/en/projects/button-trick/{privacy,terms,support}/`); new document type `terms`; static redirects for the app's
+hard-coded `/projects/button-trick/{,privacy/,terms/,support/}` → EN pages (`src/lib/redirects.ts`, `check:dist`
+`checkRedirect`, sitemap filter); same public support address (S2 exception); `app-ads.txt` unchanged (same AdMob
+account); `ulascanerturk.md` §6 "Button Trick" added. Lead decisions: ADR-014 pattern + redirects, terms drafted by
+Claude, e-mail `ulascanerturk@gmail.com`, policy covers release 1.0 only, ad director disclosed, no security page.
+Gate: check 0, lint 0, Prettier clean, Vitest 109, build 33 HTML (29 pages + 4 redirects), `check:dist` 0 errors
+(max JS 478 B), invariant scan only the documented e-mail exception, audit 0 high (1 pre-existing moderate astro
+≤ 7.4.6), LHCI (17 URLs) all assertions passed — Button Trick pages 100/100/100/100. Not a phase task.
+Pending lead inputs: VoiceOver check (Faz 4 task 9); Lockbox, Hoppala and Button Trick store links once the apps are published
 (content update, not a phase task); Hoppala: legal review of retention (K10), TR non-personalized ads and the
 13–15 consent question (tuzak-root decisions); K9 (server-generated nicknames) must be implemented before Challenge
 is enabled, otherwise the privacy and security pages change first; the tuzak-root review note (`magaza-yayin-hazirligi.md`
@@ -249,6 +260,22 @@ Started with Faz 4 task 9 and Faz 5 task 7 open (lead decision 2026-10-17); ADR-
 
 ## Follow-ups
 
+- Button Trick (ADR-014 second addendum): enter the document URLs (not the redirects) in App Store Connect / Play
+  Console — privacy `/en/projects/button-trick/privacy/` (TR listing: `/projeler/button-trick/gizlilik/`), support
+  `…/support/` / `…/destek/`, marketing / developer website `/en/projects/button-trick/` (app-ads.txt is found at the
+  domain root). Optional change in the button-trick repo: make `app/src/services/links.ts` locale-aware (TR users →
+  Turkish pages); keep the redirects until every released build uses the new URLs — content/projects/button-trick-pages.
+- Button Trick privacy policy states "ads limited to 13+ content, gambling/dating blocked": set the AdMob blocking
+  settings (max content rating T, sensitive categories) before release (button-trick `store-prerequisites`
+  ^pre-admob-blocking) — lead.
+- Button Trick: update the privacy policy, terms and store answers **before** leaderboards, Daily/Survival, optional
+  analytics or progress backup are enabled in production (button-trick ADR 0014/0015/0019); the legal review of the
+  policy and the terms is still open in button-trick (ROADMAP Faz 2) — lead.
+- Button Trick store description says "Kaybettiysen, tuzağa düşmüşsündür" / "If you lost, you fell for the trick" while
+  the ad director may make levels harder (ADR 0020) — reconsider that wording in button-trick `store-shared-listing`
+  (not published on this site) — lead.
+- `npm audit`: 1 moderate advisory for `astro <= 7.4.6` (GHSA-mh32-jxcr-mh9f dynamic tag names, GHSA-r3h5-4585-7x3w
+  `@astrojs/node` image endpoint — neither used by this static site); fix via the next Dependabot minor/patch PR.
 - Confirm ADR-007 ("Önerildi") with the lead when analytics comes up — init-references (ADR-008, ADR-010 accepted in Faz 0; ADR-003, ADR-004, ADR-009 in Faz 1; ADR-005 in Faz 2; ADR-006 in Faz 6).
 - LinkedIn Post Inspector for `/en/` (English share image) together with the Faz 5 task 7 OG preview — lead.
 - Optionally enable Dependabot security updates (Settings → Code security; disabled on 2026-10-17) — lead.

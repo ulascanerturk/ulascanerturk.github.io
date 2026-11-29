@@ -254,3 +254,23 @@
   Ayrıca `public/app-ads.txt` (AdMob yayıncı satırı) eklendi: AdMob bu dosyayı mağaza kaydındaki
   geliştirici sitesinin kökünde arar. Statik metin dosyasıdır; çalışma anı betiği, çerez veya
   izleme getirmez (Kural 3 etkilenmez).
+- **Ek 2 (2026-11-29, lead — "button-trick-pages" planı onayı):** Kalıp Button Trick'e
+  (`button-trick`) uygulandı: proje sayfası + `/projeler/button-trick/{gizlilik,kullanim-kosullari,destek}/`
+  ↔ `/en/projects/button-trick/{privacy,terms,support}/`. Kararlar:
+  - **Yeni belge türü `terms`** (`kullanim-kosullari` ↔ `terms`, etiket "Kullanım Koşulları" /
+    "Terms of Use"); `PROJECT_DOCS` sırası privacy, terms, support, security. Bir proje yalnız
+    sahip olduğu belgeleri yayımlar; Button Trick'in güvenlik sayfası yok (1.0'da sunucu yok,
+    güvenlik bildirimi destek sayfasında).
+  - **Uygulama bağlantısı yönlendirmeleri:** uygulamanın Ayarlar ekranı (`button-trick`
+    `app/src/services/links.ts`) `/projects/button-trick/{,privacy/,terms/,support/}` adreslerini
+    açıyor. Bu yollar yerelleştirilmiş rota değildir; Astro `redirects` ile İngilizce
+    karşılıklarına statik yönlendirme üretilir (`APP_LINK_REDIRECTS`, `src/lib/redirects.ts`):
+    meta refresh, `noindex`, sitemap dışı, JS yok. `check:dist` bu sayfaları yalnız `noindex` +
+    derlenmiş iç hedef açısından denetler. Mağaza konsollarına yönlendirme değil, doğrudan
+    belge URL'leri yazılır; yönlendirmeler uygulama bağlantıları değişene kadar kalır.
+  - S2 istisnası aynı adresle (`ulascanerturk@gmail.com`) bu altı sayfayı da kapsar;
+    `app-ads.txt` değişmez (aynı AdMob hesabı).
+  - Gizlilik politikası yalnız 1.0'ı anlatır (backend özellikleri üretimde kapalı); cihazdaki
+    dinamik zorluk ("reklam yönetmeni", button-trick ADR 0020) gizlilik ve koşullar metninde
+    açıklanır. Çevrimiçi özellikler açılmadan önce politika güncellenir. Kullanım koşullarının
+    taslağı hukuki görüş yerine geçmez.
