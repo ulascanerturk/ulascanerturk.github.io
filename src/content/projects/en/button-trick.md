@@ -3,7 +3,7 @@
 # Language-neutral fields (kind, status, featured, order, period) must match the Turkish entry.
 # Translation approved by the lead on 2026-11-29.
 title: 'Button Trick — One-Button Reflex Game'
-summary: 'A reflex and focus game played with one big button, where the prompts try to trick you; iOS and Android, no account needed. In development.'
+summary: 'A reflex and focus game played with one big button, where the prompts try to trick you; iOS and Android, no account needed.'
 kind: product
 status: active
 role: 'Design and development (personal project)'
@@ -19,6 +19,11 @@ tech:
   - Vite
 cover: ../../../assets/projects/button-trick-en.png
 coverAlt: 'Button Trick logo and the slogan "One button, endless tricks"; next to it a big pink button under the prompt "DON’T… …KIDDING, PRESS!"'
+links:
+  - label: 'App Store'
+    url: 'https://apps.apple.com/tr/app/button-trick/id6840703309'
+  - label: 'Google Play'
+    url: 'https://play.google.com/store/apps/details?id=com.ulascanerturk.buttontrick'
 featured: true
 order: 3
 disclaimer: 'The app’s source code is not public.'
@@ -59,5 +64,4 @@ panel and the store preparation as a personal project.
 
 ## Status
 
-In development; the App Store and Google Play release is being prepared. The app is not in the
-stores yet, so no store link is given.
+Available on the App Store and Google Play.

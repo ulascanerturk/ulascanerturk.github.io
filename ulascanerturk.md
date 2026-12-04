@@ -120,7 +120,7 @@ Ulaşcan Ertürk'ün bireysel proje olarak geliştirdiği; parolaları yalnızca
 
 - Parola üretme, kaydetme ve kopyalama; ana parola ve isteğe bağlı biyometri ile kilit açma; otomatik kilit; panonun otomatik temizlenmesi; şifreli yedek dışa/içe aktarma.
 - Teknoloji: Expo, React Native, TypeScript; Argon2id ile anahtar türetme, AEAD şifreleme, iOS Keychain / Android Keystore.
-- Durum: Geliştirme aşamasında; App Store ve Google Play yayını hazırlanıyor. Kaynak kodu kamuya açık değildir.
+- Durum: App Store ve Google Play'de yayında. Kaynak kodu kamuya açık değildir.
 
 ### Hoppala — Tuzak Quiz Oyunu
 
@@ -129,7 +129,7 @@ Ulaşcan Ertürk'ün bireysel proje olarak geliştirdiği; yönergelerin oyuncuy
 - Altı gömülü kategori (Buton Tuzağı, Kelime Tuzağı, Genel Kültür, Hızlı Matematik, Renk Tuzağı, Hafıza); Kampanya, Sonsuz ve Günlük modlar; gömülü kategoriler çevrimdışı oynanır; yeni bölümler uygulama güncellemesi gerektirmeden yönetim panelinden yayımlanabilir; Türkçe ve İngilizce arayüz.
 - Teknoloji: Expo, React Native, TypeScript (mobil); Laravel ve PostgreSQL (API); React ve Vite (yönetim paneli).
 - 1v1 Meydan Okuma ve liderlik tablosu altyapısı geliştirildi; ilk sürümde kapalıdır. Gelir modeli Google AdMob ile uygulama içi reklamdır.
-- Durum: Geliştirme aşamasında; App Store ve Google Play yayını hazırlanıyor. Kaynak kodu kamuya açık değildir.
+- Durum: App Store ve Google Play'de yayında. Kaynak kodu kamuya açık değildir.
 
 ### Button Trick — Tek Butonlu Refleks Oyunu
 
@@ -138,7 +138,7 @@ Ulaşcan Ertürk'ün bireysel proje olarak geliştirdiği; tek bir büyük buton
 - Bas, basma, basılı tut, say, bekle ve bırak yönergeleri; kelime, sayı, renk, ritim ve hafıza tuzakları; yer değiştiren ve sahte butonlar. Bölge bölge zorlaşan seviye yolu, seviye başına üç yıldız; renk körlüğü desenleri, azaltılmış hareket, ses ve titreşim ayarları; Türkçe ve İngilizce arayüz.
 - Teknoloji: Expo, React Native, TypeScript (mobil; saf ve deterministik TypeScript oyun motoru, her seviyenin geçilebilirliği çözücüyle kontrol edilir); Laravel ve MySQL (API); React ve Vite (yönetim paneli).
 - Sıralama panoları, isteğe bağlı anonim analitik ve ilerleme yedeği için backend ve yönetim paneli geliştiriliyor; ilk sürümde kapalıdır. Gelir modeli Google AdMob ile uygulama içi reklamdır (ilk 10 seviye reklamsız, ödüllü reklam isteğe bağlı).
-- Durum: Geliştirme aşamasında; App Store ve Google Play yayını hazırlanıyor. Kaynak kodu kamuya açık değildir.
+- Durum: App Store ve Google Play'de yayında. Kaynak kodu kamuya açık değildir.
 
 ### Diğer yazılım çalışma alanları
 

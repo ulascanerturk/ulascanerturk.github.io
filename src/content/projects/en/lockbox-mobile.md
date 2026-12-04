@@ -3,7 +3,7 @@
 # Language-neutral fields (kind, status, featured, order, period) must match the Turkish entry.
 # Translation approved by the lead on 2026-10-17.
 title: 'Lockbox — Offline Password Vault'
-summary: 'An iOS and Android app that keeps passwords only on the device, end-to-end encrypted; no server, no account, no telemetry. In development.'
+summary: 'An iOS and Android app that keeps passwords only on the device, end-to-end encrypted; no server, no account, no telemetry.'
 kind: product
 status: active
 role: 'Design and development (personal project)'
@@ -17,6 +17,11 @@ tech:
   - Argon2id
   - iOS Keychain
   - Android Keystore
+links:
+  - label: 'App Store'
+    url: 'https://apps.apple.com/tr/app/lockbox-password-vault/id6823560331'
+  - label: 'Google Play'
+    url: 'https://play.google.com/store/apps/details?id=com.ulascanerturk.lockbox'
 featured: true
 order: 1
 disclaimer: 'The security architecture is described here only at a high level; the app’s source code is not public.'
@@ -53,5 +58,4 @@ preparation as a personal project.
 
 ## Status
 
-In development; the App Store and Google Play release is in preparation. Because the app is not
-yet in the stores, no store link is given.
+Available on the App Store and Google Play.

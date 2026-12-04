@@ -1,9 +1,8 @@
 ---
 # kaynak: ulascanerturk.md §6 "Hoppala"; tuzak-root docs/pazarlama/urun-ozeti.md ve
 # docs/yayina-hazirlik.md (kamuya uygun kısımlar). Lead onayı: 2026-11-01
-# (yayın durumu: geliştirme aşamasında; mağaza ve depo bağlantısı yok).
 title: 'Hoppala — Tuzak Quiz Oyunu'
-summary: 'Yönergelerin oyuncuyu kandırmaya çalıştığı, kategori tabanlı refleks ve bilgi oyunu; iOS ve Android, üyelik yok. Geliştirme aşamasında.'
+summary: 'Yönergelerin oyuncuyu kandırmaya çalıştığı, kategori tabanlı refleks ve bilgi oyunu; iOS ve Android, üyelik yok.'
 kind: product
 status: active
 role: 'Tasarım ve geliştirme (bireysel proje)'
@@ -19,6 +18,11 @@ tech:
   - Vite
 cover: ../../assets/projects/hoppala.png
 coverAlt: 'Hoppala logosu: göz kırpan kırmızı bir buton "o" harfinin yerinde; altında "Oku. Düşün. Sonra bas." sloganı.'
+links:
+  - label: 'App Store'
+    url: 'https://apps.apple.com/tr/app/hoppala-trick-quiz/id6829343743'
+  - label: 'Google Play'
+    url: 'https://play.google.com/store/apps/details?id=com.ulascanerturk.hoppala'
 featured: true
 order: 2
 disclaimer: 'Uygulamanın kaynak kodu kamuya açık değildir.'
@@ -55,5 +59,4 @@ proje olarak tasarlayıp geliştiriyorum.
 
 ## Durum
 
-Geliştirme aşamasında; App Store ve Google Play yayını hazırlanıyor. Uygulama henüz mağazalarda yer
-almadığı için mağaza bağlantısı verilmedi.
+App Store ve Google Play'de yayında.

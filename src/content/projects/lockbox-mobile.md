@@ -1,8 +1,8 @@
 ---
 # kaynak: ulascanerturk.md §6 "Lockbox"; lockbox-mobile/docs/00-genel-bakis.md (kamuya uygun kısımlar).
-# Lead onayı: 2026-10-17 (yayın durumu: geliştirme aşamasında; mağaza ve depo bağlantısı yok).
+# Lead onayı: 2026-10-17.
 title: 'Lockbox — Çevrimdışı Parola Kasası'
-summary: 'Parolaları yalnızca cihazda, uçtan uca şifreli saklayan iOS ve Android uygulaması; sunucu, hesap ve telemetri yok. Geliştirme aşamasında.'
+summary: 'Parolaları yalnızca cihazda, uçtan uca şifreli saklayan iOS ve Android uygulaması; sunucu, hesap ve telemetri yok.'
 kind: product
 status: active
 role: 'Tasarım ve geliştirme (bireysel proje)'
@@ -16,6 +16,11 @@ tech:
   - Argon2id
   - iOS Keychain
   - Android Keystore
+links:
+  - label: 'App Store'
+    url: 'https://apps.apple.com/tr/app/lockbox-password-vault/id6823560331'
+  - label: 'Google Play'
+    url: 'https://play.google.com/store/apps/details?id=com.ulascanerturk.lockbox'
 featured: true
 order: 1
 disclaimer: 'Güvenlik mimarisi burada yalnızca yüksek seviyede anlatılmıştır; uygulamanın kaynak kodu kamuya açık değildir.'
@@ -52,5 +57,4 @@ tasarlayıp geliştiriyorum.
 
 ## Durum
 
-Geliştirme aşamasında; App Store ve Google Play yayını hazırlanıyor. Uygulama henüz mağazalarda yer
-almadığı için mağaza bağlantısı verilmedi.
+App Store ve Google Play'de yayında.

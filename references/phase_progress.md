@@ -1,6 +1,6 @@
 # references/phase_progress.md — Phase Progress
 
-> Last updated: 2026-11-29 (content — Button Trick project page and store documents, ADR-014 second addendum, content/projects/button-trick-pages)
+> Last updated: 2026-12-04 (content — App Store and Google Play links for all three projects)
 > Source of truth for design: plans/. Content source: ulascanerturk.md. This file maps the CURRENT state.
 > Legend: [PLANNED — plan §] not implemented yet · [REVIEW NEEDED] unverified · [PLAN DRIFT] code ≠ plans
 
@@ -20,7 +20,7 @@ Overall: tasks 64/70 (+1 optional skipped; Faz 2 task 5 done in Faz 3 task 8; Fa
 
 | # | Question | Answer | Date | Decided by |
 |---|---|---|---|---|
-| S1 | Which projects get pages? | LockBox Mobile (no macOS); Shifter Pro/Lite in profile experience. Faz 3: page title "Lockbox" (store name), status "geliştirme aşamasında", security at plan level. **Hoppala** added 2026-11-01 (`hoppala`, ADR-014 addendum); **Button Trick** added 2026-11-29 (`button-trick`, ADR-014 second addendum) | 2026-10-17, 2026-11-01, 2026-11-29 | lead |
+| S1 | Which projects get pages? | LockBox Mobile (no macOS); Shifter Pro/Lite in profile experience. Faz 3: page title "Lockbox" (store name), initial status "geliştirme aşamasında", security at plan level. **Hoppala** added 2026-11-01 (`hoppala`, ADR-014 addendum); **Button Trick** added 2026-11-29 (`button-trick`, ADR-014 second addendum) | 2026-10-17, 2026-11-01, 2026-11-29 | lead |
 | S2 | Contact channels besides GitHub? | GitHub + LinkedIn; no e-mail/phone — LinkedIn URL in `ulascanerturk.md` §10 (commit 578d8e0), used in header/footer | 2026-10-17 | lead |
 | S3 | Profile image? | Monogram (UE) SVG; no photo | 2026-10-17 | lead |
 | S4 | English version? | Yes, after v1 (Faz 6, `/en/`) | 2026-10-17 | lead |
@@ -53,8 +53,13 @@ Claude, e-mail `ulascanerturk@gmail.com`, policy covers release 1.0 only, ad dir
 Gate: check 0, lint 0, Prettier clean, Vitest 109, build 33 HTML (29 pages + 4 redirects), `check:dist` 0 errors
 (max JS 478 B), invariant scan only the documented e-mail exception, audit 0 high (1 pre-existing moderate astro
 ≤ 7.4.6), LHCI (17 URLs) all assertions passed — Button Trick pages 100/100/100/100. Not a phase task.
-Pending lead inputs: VoiceOver check (Faz 4 task 9); Lockbox, Hoppala and Button Trick store links once the apps are published
-(content update, not a phase task); Hoppala: legal review of retention (K10), TR non-personalized ads and the
+Content update (2026-12-04, `content/projects/store-links`): verified public App Store and Google Play
+listings and added both links to the TR and EN pages for Lockbox, Hoppala and Button Trick.
+Updated publication status in both languages and in `ulascanerturk.md` §6. Local gate: 109 tests,
+33 HTML files checked with zero errors, and all 12 store links checked in the generated pages.
+Mobile Lighthouse: 100/100/100/100 on all six updated pages (one run per page).
+
+Pending lead inputs: VoiceOver check (Faz 4 task 9); Hoppala: legal review of retention (K10), TR non-personalized ads and the
 13–15 consent question (tuzak-root decisions); K9 (server-generated nicknames) must be implemented before Challenge
 is enabled, otherwise the privacy and security pages change first; the tuzak-root review note (`magaza-yayin-hazirligi.md`
 §8) says answer analytics can be enabled in Settings although production sets `EXPO_PUBLIC_TELEMETRY=false`.
@@ -282,7 +287,6 @@ Started with Faz 4 task 9 and Faz 5 task 7 open (lead decision 2026-10-17); ADR-
 - GitHub notice in deploy run 38986997754: the `ubuntu-latest` runner label moves to Ubuntu 26 from 2026-10-19 (actions/runner-images#14748). `ci.yml` and `deploy.yml` use `ubuntu-latest`; watch the first runs after that date (Node 24 via `setup-node` / `withastro/action`, so no change is expected) — Faz 6.
 - First quarterly maintenance run: January 2027 (methodology.md → Maintenance → Quarterly Checklist) — lead.
 - Lockbox store documents (ADR-014): the URLs are stored in App Store Connect / Play Console and in the app (`PRIVACY_POLICY_URLS`) — never rename `lockbox-mobile` or the segments; a change in the app's data handling updates the privacy pages first (both languages, same `updated`), then the store answers — content/projects/lockbox-legal-pages.
-- Lockbox store links (when published) must be added to both `lockbox-mobile.md` and `en/lockbox-mobile.md` — Faz 6.
 - `ulascanerturk.md` stays Turkish-only; English site text is maintained as a translation in `profile.en.ts` — revisit if an English source document is wanted — Faz 6.
 - Optional for the lead: install Node 24 locally to match CI; run `npx astro telemetry disable` once — Faz 0.
 - `NODE_ENV=production` in the lead's environment makes npm skip devDependencies; use `npm install --include=dev` (documented in ADR-008, AGENTS.md) — Faz 0.

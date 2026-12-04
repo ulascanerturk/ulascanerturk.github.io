@@ -236,36 +236,34 @@ blocking settings (button-trick `store-prerequisites` ^pre-admob-blocking). No s
 
 | Slug | Title | kind | status | featured | draft | Source | Approved |
 |---|---|---|---|---|---|---|---|
-| `lockbox-mobile` | Lockbox — Çevrimdışı Parola Kasası | `product` | `active` ("Aktif geliştirmede"; body: geliştirme aşamasında, mağaza yayını hazırlanıyor) | ✅ (`order: 1`) | — | `ulascanerturk.md` §6 "Lockbox"; `lockbox-mobile/docs/00-genel-bakis.md` + repo state (iOS build on App Store Connect/TestFlight 2026-10-16, not published) | ✅ 2026-10-17 |
+| `lockbox-mobile` | Lockbox — Çevrimdışı Parola Kasası | `product` | `active` (available in both stores) | ✅ (`order: 1`) | — | `ulascanerturk.md` §6 "Lockbox"; `lockbox-mobile/docs/00-genel-bakis.md` | ✅ 2026-10-17 |
 | `en/lockbox-mobile` | Lockbox — Offline Password Vault | `product` | `active` ("In active development") | ✅ (`order: 1`) | — | translation of `lockbox-mobile.md` (sections Problem · Solution · Technologies · My Role · Status) | ✅ 2026-10-17 (Faz 6) |
-| `hoppala` | Hoppala — Tuzak Quiz Oyunu | `product` | `active` (body: geliştirme aşamasında, mağaza yayını hazırlanıyor) | ✅ (`order: 2`) | — | `ulascanerturk.md` §6 "Hoppala"; tuzak-root `docs/pazarlama/urun-ozeti.md`, `docs/yayina-hazirlik.md` (public parts) | ✅ 2026-11-01 |
+| `hoppala` | Hoppala — Tuzak Quiz Oyunu | `product` | `active` (available in both stores) | ✅ (`order: 2`) | — | `ulascanerturk.md` §6 "Hoppala"; tuzak-root `docs/pazarlama/urun-ozeti.md`, `docs/yayina-hazirlik.md` (public parts) | ✅ 2026-11-01 |
 | `en/hoppala` | Hoppala — Trick Quiz Game | `product` | `active` | ✅ (`order: 2`) | — | translation of `hoppala.md` | ✅ 2026-11-01 |
-| `button-trick` | Button Trick — Tek Butonlu Refleks Oyunu | `product` | `active` (body: geliştirme aşamasında, mağaza yayını hazırlanıyor) | ✅ (`order: 3`) | — | `ulascanerturk.md` §6 "Button Trick"; button-trick-vault `design/project-overview.md`, `store/store-shared-listing.md` (public parts) | ✅ 2026-11-29 |
+| `button-trick` | Button Trick — Tek Butonlu Refleks Oyunu | `product` | `active` (available in both stores) | ✅ (`order: 3`) | — | `ulascanerturk.md` §6 "Button Trick"; button-trick-vault `design/project-overview.md`, `store/store-shared-listing.md` (public parts) | ✅ 2026-11-29 |
 | `en/button-trick` | Button Trick — One-Button Reflex Game | `product` | `active` | ✅ (`order: 3`) | — | translation of `button-trick.md` | ✅ 2026-11-29 |
 
+All three apps have public App Store and Google Play listings, verified 2026-12-04. Both
+languages use the same two `links` URLs per app. The public release is recorded in the
+project body and `ulascanerturk.md` §6. The `active` field still describes ongoing development.
+
 Lockbox decisions (lead, 2026-10-17): title uses the store name "Lockbox" (store: "Lockbox -
-Password Vault"), slug stays `lockbox-mobile`; status wording "geliştirme aşamasında; App Store
-ve Google Play yayını hazırlanıyor" (no TestFlight/console details); security at plan level
+Password Vault"), slug stays `lockbox-mobile`; security at plan level
 (Argon2id, AEAD, iOS Keychain / Android Keystore — no algorithm names beyond that, no vault
 format, no threat model); role "Tasarım ve geliştirme (bireysel proje)"; period 2026 – ongoing;
-no `links` (not published, no public repo); no cover.
-Left out on purpose: performance/coverage targets from the app docs, macOS version and
-migration, TestFlight/console details. When the app is published: add store `links`, update the
-"Durum" section, `summary` and `ulascanerturk.md` §6 together.
+no cover. Left out on purpose: performance/coverage targets from the app docs, macOS
+version and migration, TestFlight/console details.
 
 Hoppala decisions (lead, 2026-11-01): slug `hoppala` (fixed by the app's links); cover = the
 design-system share image (`src/assets/projects/hoppala.png`, English `hoppala-en.png` with the
 English slogan); 1v1 Challenge and leaderboard mentioned as "ready, turned off in the first
-release"; AdMob named as the revenue model; no store `links` until published. When the app is
-published: add store `links`, update "Durum", `summary` and `ulascanerturk.md` §6 together.
+release"; AdMob named as the revenue model.
 
 Button Trick decisions (lead, 2026-11-29): slug `button-trick`; cover = the Google Play feature
 graphic (`src/assets/projects/button-trick.png`, English `button-trick-en.png`, 1024×500); backend
 and admin panel mentioned as "in development, turned off in the first release"; AdMob named as the
 revenue model (10 ad-free levels, optional rewarded ads); no "same level for everyone" or
-"fair play" claim (the ad director adjusts difficulty); no store `links` until published. When
-the app is published: add store `links`, update "Durum", `summary` and `ulascanerturk.md` §6
-together.
+"fair play" claim (the ad director adjusts difficulty).
 
 Out of scope (S1, 2026-10-17): Shifter Pro / Shifter Lite pages (covered in profile
 experience), "Diğer çalışma alanları" page (short list on profile), LockBox macOS.

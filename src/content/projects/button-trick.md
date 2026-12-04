@@ -1,9 +1,8 @@
 ---
 # kaynak: ulascanerturk.md §6 "Button Trick"; button-trick-vault design/project-overview.md,
 # store/store-shared-listing.md (kamuya uygun kısımlar). Lead onayı: 2026-11-29
-# (yayın durumu: geliştirme aşamasında; mağaza ve depo bağlantısı yok).
 title: 'Button Trick — Tek Butonlu Refleks Oyunu'
-summary: 'Tek büyük butonla oynanan, yönergelerin oyuncuyu kandırmaya çalıştığı refleks ve dikkat oyunu; iOS ve Android, hesap yok. Geliştirme aşamasında.'
+summary: 'Tek büyük butonla oynanan, yönergelerin oyuncuyu kandırmaya çalıştığı refleks ve dikkat oyunu; iOS ve Android, hesap yok.'
 kind: product
 status: active
 role: 'Tasarım ve geliştirme (bireysel proje)'
@@ -19,6 +18,11 @@ tech:
   - Vite
 cover: ../../assets/projects/button-trick.png
 coverAlt: 'Button Trick logosu ve "Tek buton, bir sürü tuzak" sloganı; yanında büyük pembe bir buton ve üstünde "BASMA… …ŞAKA, BAS!" yönergesi.'
+links:
+  - label: 'App Store'
+    url: 'https://apps.apple.com/tr/app/button-trick/id6840703309'
+  - label: 'Google Play'
+    url: 'https://play.google.com/store/apps/details?id=com.ulascanerturk.buttontrick'
 featured: true
 order: 3
 disclaimer: 'Uygulamanın kaynak kodu kamuya açık değildir.'
@@ -59,5 +63,4 @@ hazırlığını bireysel bir proje olarak tasarlayıp geliştiriyorum.
 
 ## Durum
 
-Geliştirme aşamasında; App Store ve Google Play yayını hazırlanıyor. Uygulama henüz mağazalarda yer
-almadığı için mağaza bağlantısı verilmedi.
+App Store ve Google Play'de yayında.

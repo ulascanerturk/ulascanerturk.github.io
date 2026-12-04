@@ -3,7 +3,7 @@
 # Language-neutral fields (kind, status, featured, order, period) must match the Turkish entry.
 # Translation approved by the lead on 2026-11-01.
 title: 'Hoppala — Trick Quiz Game'
-summary: 'A category-based reflex and trivia game whose instructions try to trick you; iOS and Android, no account needed. In development.'
+summary: 'A category-based reflex and trivia game whose instructions try to trick you; iOS and Android, no account needed.'
 kind: product
 status: active
 role: 'Design and development (personal project)'
@@ -19,6 +19,11 @@ tech:
   - Vite
 cover: ../../../assets/projects/hoppala-en.png
 coverAlt: 'Hoppala logo: a winking red button takes the place of the letter "o"; below it the slogan "Read. Think. Then press."'
+links:
+  - label: 'App Store'
+    url: 'https://apps.apple.com/tr/app/hoppala-trick-quiz/id6829343743'
+  - label: 'Google Play'
+    url: 'https://play.google.com/store/apps/details?id=com.ulascanerturk.hoppala'
 featured: true
 order: 2
 disclaimer: 'The app’s source code is not public.'
@@ -55,5 +60,4 @@ preparation as a personal project.
 
 ## Status
 
-In development; the App Store and Google Play release is in preparation. Because the app is not
-yet in the stores, no store link is given.
+Available on the App Store and Google Play.
