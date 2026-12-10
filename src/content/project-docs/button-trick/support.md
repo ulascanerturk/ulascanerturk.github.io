@@ -2,10 +2,11 @@
 # Kaynak: button-trick-vault store/store-prerequisites.md (destek SSS listesi),
 # store/store-shared-listing.md; button-trick app src/i18n/tr.ts (menü adları),
 # src/i18n/index.ts (dil seçimi), src/services/ads/rules.ts (ilk 10 seviye reklamsız) —
-# 2026-11-29'da koddan doğrulandı. Lead onayı: 2026-11-29 (ADR-014 2. ek).
+# 2026-11-29'da koddan doğrulandı. Lead onayı: 2026-11-29 (ADR-014 2. ek). 2026-12-11: veri silme
+# yanıtı analitik sürümüne göre (app src/services/analytics.ts, ayar "Anonim kullanım verisi").
 title: 'Destek — Button Trick'
 description: 'Button Trick için destek: geliştiriciye nasıl ulaşılır; ilerleme, ayarlar, reklamlar ve reklam rızası hakkında sık sorulan sorular.'
-updated: '2026-11-29'
+updated: '2026-12-11'
 ---
 
 Sorularınız, hata bildirimleriniz ve geri bildirimleriniz için aşağıdaki **İletişim** bölümündeki
@@ -60,8 +61,10 @@ Güvenlik → İzleme** bölümünden değiştirebilirsiniz. Ayrıntılar
 
 ### Verilerimi nasıl silerim?
 
-Uygulama hesap oluşturmaz ve bu sürümde sunucumuza veri göndermez. Cihazdaki ilerleme ve
-ayarlar uygulamayı kaldırdığınızda silinir; reklam verileri için
+Uygulama hesap oluşturmaz. Cihazdaki ilerleme ve ayarlar uygulamayı kaldırdığınızda silinir.
+**Ayarlar → Anonim kullanım verisi**'ni açtıysanız, kapattığınızda sunucumuzdaki bu kuruluma ait
+veriler de silinir (bu özellik 1.0.1'den sonraki sürümlerde vardır ve varsayılan olarak kapalıdır).
+Reklam verileri için
 [Gizlilik Politikası → Veri silme](/projeler/button-trick/gizlilik/#veri-silme) bölümüne bakın.
 
 ### Bir güvenlik sorunu buldum.

@@ -1,9 +1,10 @@
 ---
 # Source: English translation of ../../button-trick/support.md (menu names from button-trick app
 # src/i18n/en.ts). Lead approval: 2026-11-29 (ADR-014 second addendum).
+# 2026-12-11: data deletion answer updated for the analytics release.
 title: 'Support — Button Trick'
 description: 'Support for Button Trick: how to reach the developer; frequently asked questions about progress, settings, ads and ad consent.'
-updated: '2026-11-29'
+updated: '2026-12-11'
 ---
 
 For questions, bug reports and feedback, write to the e-mail address in the **Contact** section
@@ -57,8 +58,10 @@ details.
 
 ### How do I delete my data?
 
-The app creates no account and, in this version, sends no data to our server. Progress and
-settings on your device are deleted when you uninstall the app; for advertising data, see
+The app creates no account. Progress and settings on your device are deleted when you uninstall
+the app. If you turned on **Settings → Anonymous usage data**, turning it off also deletes this
+install's data on our server (the feature exists in versions after 1.0.1 and is off by default).
+For advertising data, see
 [Privacy Policy → Data deletion](/en/projects/button-trick/privacy/#data-deletion).
 
 ### I found a security issue.

@@ -1,10 +1,12 @@
 ---
 # Source: English translation of ../../button-trick/privacy.md (same sources, checked against the
 # button-trick app code on 2026-11-29). Lead approval: 2026-11-29 (ADR-014 second addendum).
+# 2026-12-11 update: English of the Turkish page's analytics release update (button-trick-vault
+# store/store-privacy-policy-analytics.md; server region Azure West Europe, lead 2026-12-11).
 # If this page changes, update the App Privacy and Data safety answers as well.
 title: 'Privacy Policy — Button Trick'
-description: 'Button Trick privacy policy for iOS and Android: no account, progress stays on your device; ads, consent, app updates and your rights.'
-updated: '2026-11-29'
+description: 'Button Trick privacy policy: no account, progress stays on your device; ads, consent, updates, optional anonymous usage data and your rights.'
+updated: '2026-12-11'
 ---
 
 This policy explains how the **Button Trick** app for iOS, iPadOS and Android ("the app") handles
@@ -15,15 +17,22 @@ Ertürk is the controller of the personal data covered by this policy.
 
 - Button Trick has no accounts or sign-up; we never ask for your name, e-mail address or phone
   number.
-- Your game progress and settings are stored only on your device. In this version the app sends
-  no data to our own server.
+- Your game progress and settings are stored only on your device. Each time it starts, the app
+  sends a request without any identifier to our server to fetch game settings.
+- **Anonymous usage data** is off by default. Only if you turn it on in Settings are level and ad
+  events sent to our server, without your name or device details; turning it off deletes this data
+  on our server.
 - Ads are served by **Google AdMob**. Personalized ads are only requested if you allow them in
   Google's consent form; you can change your choice at any time.
 - The app connects to **Expo**'s update service to check for updates.
 - We do not sell your personal data.
 
-Although the app itself does not collect personal data, the Google and Expo software described
-below processes device and advertising data. That is why we do not say "no data is processed".
+Fetching game settings from our server and the optional anonymous usage data are part of the app's
+versions after 1.0.1; version 1.0.1 and earlier do not connect to our server.
+
+Although the app does not ask for personal data that identifies you, the Google and Expo software
+described below processes device and advertising data. That is why we do not say "no data is
+processed".
 
 ## Information stored on your device
 
@@ -79,12 +88,45 @@ version, the update channel and an identifier generated at random for each insta
 identifier is not linked to your name, your advertising ID or any other account. The data is
 subject to [Expo's Privacy Policy](https://expo.dev/privacy).
 
+## Game settings (our server)
+
+Each time it starts, the app connects to our server (`api.button-trick.insapption.com`) to fetch
+game settings such as timing tolerances and ad intervals. The request carries only the device
+platform (iOS / Android) and the app version — no identity, identifier or game data. For operation
+and security the server may keep your IP address in short-lived access logs. Without internet the
+game keeps working with the saved settings.
+
+## Anonymous usage data (optional)
+
+To improve the game's difficulty and ad frequency we measure in-game events in aggregate — **only
+if you allow it**. This feature is **off by default**; turn it on or off in **Settings → Anonymous
+usage data**.
+
+- **What is sent:** starting a level, failing in a level and clearing a level (level number,
+  attempt count, stars earned, the position of the prompt you failed, the prompt's type and the
+  reason); a rewarded-ad offer, an ad being shown and a completed rewarded ad (the ad placement and
+  level number); the time of the event, the app and level versions, and a random session ID created
+  anew each time the app starts.
+- **How it is linked:** events are sent with an install key generated at random for your device
+  when you first turn the feature on. The key is kept in your device's secure storage; our server
+  stores only a hash of it, the device platform and the app version — never the key itself. The
+  key is not linked to your name, e-mail address, advertising ID or any other account.
+- **What is not sent:** your name, contact details, advertising ID, device model, location or any
+  text you type. Your IP address is not written to the event records.
+- **Who sees it:** only Button Trick's administrators, and only as aggregate reports (for example,
+  the share of players who clear a level). Rows based on fewer than 10 installs are left out of the
+  reports; no screen shows the details of a single player.
+- **Without internet:** events wait on your device (up to 500) and are sent when a connection is
+  back.
+- **When you turn it off:** waiting events are deleted from your device at once and our server is
+  asked to delete all data of this install (see [Data deletion](#data-deletion) below).
+
 ## Permissions and device features
 
 - Button Trick does not ask for access to the microphone, camera, location, contacts or photos.
 - **Vibration:** used for haptic feedback; it can be turned off in Settings.
-- **Internet:** used for ads, the consent form and the update check. The game itself plays
-  offline.
+- **Internet:** used for ads, the consent form, the update check, fetching game settings and (if
+  you turned it on) anonymous usage data. The game itself plays offline.
 - **Tracking permission (iOS only):** see the Ads section above.
 - The **Privacy policy**, **Terms of use**, **Support** and **Website** links in the app open this
   website in your device's browser.
@@ -101,11 +143,20 @@ Regulation (GDPR), data is processed for the following purposes and on the follo
 - **Non-personalized ads and ad measurement:** our legitimate interest (offering the app free of
   charge).
 - **Update check:** our legitimate interest (providing an up-to-date, working version of the app).
+- **Fetching game settings:** our legitimate interest (offering the game with fair, up-to-date
+  settings).
+- **Anonymous usage data:** your explicit consent — the feature does nothing until you turn it on;
+  you can withdraw consent at any time by turning it off in Settings.
 
 ## Retention
 
-- **Data on your device:** stays on your device until you uninstall the app. In this version no
-  data about you is stored on our server.
+- **Data on your device:** stays on your device until you uninstall the app.
+- **Anonymous usage data (if you turned it on):** events are kept on our server for at most 90 days
+  and then deleted automatically. Daily aggregate counts derived from them (e.g. the number of
+  installs that cleared a level on a day) contain no install key and may be kept indefinitely. The
+  install record (the hash of the key, platform, app version) stays until you turn the feature off.
+- **Server access logs:** may contain your IP address; kept only briefly, for operation and
+  security.
 - **Google and Expo:** their own retention periods apply to the data these services process.
 
 ## Sharing and transfers abroad
@@ -115,6 +166,9 @@ processed by:
 
 - **Google (AdMob and consent software):** the data described in the Ads section above.
 - **Expo:** the data described in the App updates section above.
+- **Microsoft (Azure):** the hosting provider of our server; it hosts the game-settings requests and
+  (if you turned it on) the anonymous usage data on our behalf, on a server in Azure's West Europe
+  (Netherlands) region.
 - **Apple and Google:** they distribute the app through the App Store and Google Play; data these
   stores collect (e.g. download and crash statistics) is subject to their policies.
 - **Competent authorities:** only when a legal obligation requires it.
@@ -129,10 +183,16 @@ safeguards provided by KVKK and the GDPR and, where required, on your explicit c
 - **Advertising data:** you can reset or delete your advertising ID as described above, and
   withdraw permission for personalized ads under **Settings → Privacy options**. For your data at
   Google, you can use Google's own tools.
+- **Anonymous usage data:** turning off **Settings → Anonymous usage data** deletes the waiting
+  events on your device and asks our server to delete this install's events and install record;
+  without internet at that moment the request is sent again the next time the app starts. The
+  install key is deleted from your device too. As we cannot tell who you are without the install
+  key, the easiest way to delete this data is in the app; you can also write to us by e-mail.
 - **By e-mail:** for questions, write to the address in the **Contact** section below.
 
-Because Button Trick has no accounts and, in this version, keeps no data on our server, there is no
-separate account or server record to delete.
+Button Trick has no accounts. Our server holds records of this install only if you turned anonymous
+usage data on, and they are deleted as described above. The only information not deleted is
+aggregate counts that contain no install key.
 
 ## Your rights
 
@@ -150,8 +210,9 @@ us.
 
 ## Security
 
-The app's connections to the ad and update services are encrypted with HTTPS. The data on the
-device contains no personal information. No storage or transmission method is perfect; if you
+The app's connections to the ad and update services and to our server are encrypted with HTTPS.
+The install key is kept in the device's secure storage; our server stores only its hash. The data
+on the device contains no personal information. No storage or transmission method is perfect; if you
 notice a security issue, write to the address in the **Contact** section below.
 
 ## This website
@@ -165,5 +226,4 @@ serve the site; see the
 ## Changes to this policy
 
 If the way the app handles information changes — for example before online features such as
-leaderboards, optional analytics or progress backup are turned on — we update this page and its
-effective date first.
+leaderboards or progress backup are turned on — we update this page and its effective date first.
