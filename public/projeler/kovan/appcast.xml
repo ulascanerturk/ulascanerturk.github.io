@@ -3,6 +3,15 @@
     <channel>
         <title>Kovan</title>
         <item>
+            <title>0.1.1</title>
+            <pubDate>Thu, 10 Dec 2026 11:01:48 +0000</pubDate>
+            <sparkle:version>3</sparkle:version>
+            <sparkle:shortVersionString>0.1.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/ulascanerturk/kovan/releases/download/v0.1.1/Kovan-0.1.1.dmg" length="10161742" type="application/octet-stream" sparkle:edSignature="qDq1d2EjD07kNEPpBXgox3Pxothm+CFTgtq5QvE5jTaQWD+s2EEBPa3cDHAsv2BOOu5rEhCCcyXCPJYLDi6XDg=="/>
+        </item>
+        <item>
             <title>0.1.0</title>
             <pubDate>Thu, 10 Dec 2026 01:37:24 +0000</pubDate>
             <sparkle:version>2</sparkle:version>
