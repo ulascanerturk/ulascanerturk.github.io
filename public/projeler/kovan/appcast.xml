@@ -1,0 +1,15 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Kovan</title>
+        <item>
+            <title>0.1.0</title>
+            <pubDate>Thu, 10 Dec 2026 01:37:24 +0000</pubDate>
+            <sparkle:version>2</sparkle:version>
+            <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/ulascanerturk/kovan/releases/download/v0.1.0/Kovan-0.1.0.dmg" length="10161300" type="application/octet-stream" sparkle:edSignature="uwS1yaCJcJGWHVtlEtNYkNUIWookiou3NI7y2tICy4K7A8sUao4zJR3PXsgTiR7i+5cmxMIrA/xiaF89IKBgCA=="/>
+        </item>
+    </channel>
+</rss>

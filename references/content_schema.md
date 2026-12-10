@@ -1,6 +1,6 @@
 # references/content_schema.md — Content Schema
 
-> Last updated: 2026-11-29 (content — Button Trick project page and store documents, `terms` type, ADR-014 second addendum, content/projects/button-trick-pages)
+> Last updated: 2026-12-10 (content — Kovan project page, first `open-source` entry, and the static Kovan update feed `public/projeler/kovan/appcast.xml`, content/projects/kovan)
 > Source of truth for design: plans/. Content source: ulascanerturk.md. This file maps the CURRENT state.
 > Legend: [PLANNED — plan §] not implemented yet · [REVIEW NEEDED] unverified · [PLAN DRIFT] code ≠ plans
 
@@ -242,6 +242,14 @@ blocking settings (button-trick `store-prerequisites` ^pre-admob-blocking). No s
 | `en/hoppala` | Hoppala — Trick Quiz Game | `product` | `active` | ✅ (`order: 2`) | — | translation of `hoppala.md` | ✅ 2026-11-01 |
 | `button-trick` | Button Trick — Tek Butonlu Refleks Oyunu | `product` | `active` (available in both stores) | ✅ (`order: 3`) | — | `ulascanerturk.md` §6 "Button Trick"; button-trick-vault `design/project-overview.md`, `store/store-shared-listing.md` (public parts) | ✅ 2026-11-29 |
 | `en/button-trick` | Button Trick — One-Button Reflex Game | `product` | `active` | ✅ (`order: 3`) | — | translation of `button-trick.md` | ✅ 2026-11-29 |
+| `kovan` | Kovan — Yapay Zekâ Ajanları için Terminal | `open-source` | `active` (pre-1.0 open beta, signed and notarized releases on GitHub) | ✅ (`order: 4`) | — | Kovan repository (`github.com/ulascanerturk/kovan`) README and design documents | ✅ 2026-12-10 |
+| `en/kovan` | Kovan — A Terminal for AI Coding Agents | `open-source` | `active` | ✅ (`order: 4`) | — | translation of `kovan.md` | ✅ 2026-12-10 |
+
+Kovan (lead, 2026-12-10): the first `open-source` entry. Links: the GitHub repository and its Releases
+page. Cover `src/assets/projects/kovan.png` — the Kovan app icon centred on a 1200×630 dark canvas
+(`#0E0F12`), rendered with ImageMagick `-strip` (only `IHDR`/`IDAT`/`IEND` chunks); one image for both
+languages (no text in it). Kovan's update feed (Sparkle appcast) is a static file of this site:
+`public/projeler/kovan/appcast.xml` → `/projeler/kovan/appcast.xml`, replaced by every Kovan release.
 
 All three apps have public App Store and Google Play listings, verified 2026-12-04. Both
 languages use the same two `links` URLs per app. The public release is recorded in the
