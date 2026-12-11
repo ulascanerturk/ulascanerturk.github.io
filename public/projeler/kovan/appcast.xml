@@ -3,6 +3,20 @@
     <channel>
         <title>Kovan</title>
         <item>
+            <title>0.1.4</title>
+            <pubDate>Fri, 11 Dec 2026 20:40:52 +0000</pubDate>
+            <sparkle:version>6</sparkle:version>
+            <sparkle:shortVersionString>0.1.4</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[**Fixed**
+- **Assistant models.** A Codex account in the assistant lists the models your Codex CLI offers; the outdated GPT-5 entry that Codex rejected is gone.
+- **Assistant replies sooner.** The assistant starts with read-only tools and without your MCP servers, and reads less of the terminal (the last 1,000 lines). While it works you see how long it has been running and what it is doing — reading a file, searching, running a command.
+- **Long messages stay visible.** The assistant's message box grows up to ten lines and keeps the line you are typing in view.
+]]></description>
+            <enclosure url="https://github.com/ulascanerturk/kovan/releases/download/v0.1.4/Kovan-0.1.4.dmg" length="15235597" type="application/octet-stream" sparkle:edSignature="+7eoJo2CyQXPlrHIy9NQ4eFE1Zqp9bV5e+gypkqriA6/BQWFQ8gaQDB9zJv3aPqe9hgEzY1r+80vyGoSpnf9Bw=="/>
+        </item>
+        <item>
             <title>0.1.3</title>
             <pubDate>Thu, 10 Dec 2026 23:40:49 +0000</pubDate>
             <sparkle:version>5</sparkle:version>
@@ -35,15 +49,6 @@
 - With an editor in front, clicking the selected terminal in the sidebar brings the terminal back.
 ]]></description>
             <enclosure url="https://github.com/ulascanerturk/kovan/releases/download/v0.1.2/Kovan-0.1.2.dmg" length="15041905" type="application/octet-stream" sparkle:edSignature="L8fimpRB/531zC1JWQT/ctdoUZ9of367zs9cpSa2sHbCVkffbXWhSWmQzcNWDWc609D7xEfx7Yqx5DLrJrfKAA=="/>
-        </item>
-        <item>
-            <title>0.1.1</title>
-            <pubDate>Thu, 10 Dec 2026 11:01:48 +0000</pubDate>
-            <sparkle:version>3</sparkle:version>
-            <sparkle:shortVersionString>0.1.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/ulascanerturk/kovan/releases/download/v0.1.1/Kovan-0.1.1.dmg" length="10161742" type="application/octet-stream" sparkle:edSignature="qDq1d2EjD07kNEPpBXgox3Pxothm+CFTgtq5QvE5jTaQWD+s2EEBPa3cDHAsv2BOOu5rEhCCcyXCPJYLDi6XDg=="/>
         </item>
     </channel>
 </rss>
