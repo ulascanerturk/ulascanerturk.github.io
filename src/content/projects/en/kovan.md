@@ -2,7 +2,7 @@
 # kaynak: Kovan repository (github.com/ulascanerturk/kovan) README and design documents; English
 # translation of ../kovan.md. Language-neutral fields (kind, status, featured, order, period) must
 # match the Turkish entry. Translation approved by the lead on 2026-12-10; positioning update on
-# 2026-12-13 (the screenshots stay Turkish-only until English versions exist; the cover is the icon).
+# 2026-12-13; English cover and screenshots (English UI, same demo data) on 2026-12-14.
 title: 'Kovan — AI Coding Terminal for macOS'
 summary: 'Run Claude Code and Codex CLI across projects, accounts, and models in Kovan, an open-source native macOS terminal.'
 kind: open-source
@@ -18,7 +18,7 @@ tech:
   - SQLite (GRDB)
   - Sparkle
 cover: ../../../assets/projects/kovan-en.png
-coverAlt: 'Kovan app icon: a honey-coloured hexagon with a terminal prompt among dark honeycomb cells, with small pink, green and purple hexagons around it.'
+coverAlt: 'Kovan share image: on the left the Kovan logo and the slogan "A hive for your agents.", with "macOS 14+ · Apple Silicon · Open beta" below; on the right the app window with account filter badges and the delivery-tracker and payment-gateway tab groups.'
 links:
   - label: 'GitHub'
     url: 'https://github.com/ulascanerturk/kovan'
@@ -56,6 +56,10 @@ your own command-line tools and your own accounts.
 
 Local model profiles with Ollama or LM Studio are supported as an experiment. Scripts and agents
 inside a terminal can open a new tab or pane and send a notification with the `kovan` command.
+
+![Kovan main window: on the left the account filter badges and project tab groups; in the middle a rate-limiting fix in a Claude Code session and an approval card waiting for git push; on the right the model, account, context window and the automatically detected purpose.](../../../assets/projects/kovan-app-screen.png)
+
+![Two panes side by side in Kovan: on the left an agent session writing a migration guide, on the right the Markdown preview of the same file; the right panel shows the project's file explorer.](../../../assets/projects/kovan-split-view.png)
 
 ## Install
 
