@@ -176,6 +176,12 @@ const coverWidths = cover && [
     gap: var(--space-s);
   }
 
+  /* Screenshots in the Markdown body (Kovan): keep the aspect ratio when narrowed, round like the cover. */
+  .project__content :global(img) {
+    height: auto;
+    border-radius: var(--radius-m);
+  }
+
   .project__content :global(h2:not(:first-child)) {
     margin-top: var(--space-m);
   }

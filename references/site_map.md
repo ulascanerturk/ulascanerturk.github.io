@@ -1,6 +1,6 @@
 # references/site_map.md — Site Map
 
-> Last updated: 2026-11-29 (Button Trick project page + documents, `terms` document type, app-link redirects — content/projects/button-trick-pages)
+> Last updated: 2026-12-13 (Markdown body images in ProjectLayout — content/projects/kovan-konumlandirma)
 > Source of truth for design: plans/. Content source: ulascanerturk.md. This file maps the CURRENT state.
 > Legend: [PLANNED — plan §] not implemented yet · [REVIEW NEEDED] unverified · [PLAN DRIFT] code ≠ plans
 
@@ -101,7 +101,7 @@ other locale (`translatePath`), or to its home page when there is none (404).
   (passed to BaseLayout with `ogType="article"`); default slot = rendered Markdown.
 - Reads labels from `projectsPage[locale]` (like BaseLayout reads `siteText`).
 - Structure: `<article>` → `<header>` (only `<h1>`, summary, ProjectMeta, tech Tag list with
-  `aria-label`) → cover (`astro:assets` `<Picture>` AVIF/WebP, widths 480/768/1536 capped at the source, `sizes` 48rem, eager + `fetchpriority=high`) → content (body `##` = h2) → disclaimer
+  `aria-label`) → cover (`astro:assets` `<Picture>` AVIF/WebP, widths 480/768/1536 capped at the source, `sizes` 48rem, eager + `fetchpriority=high`) → content (body `##` = h2; Markdown images go through `astro:assets` as lazy WebP with width/height, `height: auto` and the cover's radius — Kovan) → disclaimer
   Callout → ProjectLinks → ProjectDocLinks; then `<nav aria-label="Proje gezinmesi">` with `rel="prev"` / `rel="next"`
   links (label + title, only when they exist) and "Tüm projeler" / "All projects" (`routePath('projects', locale)`).
 

@@ -1,6 +1,6 @@
 # references/content_schema.md — Content Schema
 
-> Last updated: 2026-12-11 (content — Button Trick privacy policy and support FAQ for the analytics release, content/projects/button-trick-analytics-privacy)
+> Last updated: 2026-12-13 (content — Kovan positioning, cover and screenshots, content/projects/kovan-konumlandirma)
 > Source of truth for design: plans/. Content source: ulascanerturk.md. This file maps the CURRENT state.
 > Legend: [PLANNED — plan §] not implemented yet · [REVIEW NEEDED] unverified · [PLAN DRIFT] code ≠ plans
 
@@ -242,14 +242,26 @@ blocking settings (button-trick `store-prerequisites` ^pre-admob-blocking). No s
 | `en/hoppala` | Hoppala — Trick Quiz Game | `product` | `active` | ✅ (`order: 2`) | — | translation of `hoppala.md` | ✅ 2026-11-01 |
 | `button-trick` | Button Trick — Tek Butonlu Refleks Oyunu | `product` | `active` (available in both stores) | ✅ (`order: 3`) | — | `ulascanerturk.md` §6 "Button Trick"; button-trick-vault `design/project-overview.md`, `store/store-shared-listing.md` (public parts) | ✅ 2026-11-29 |
 | `en/button-trick` | Button Trick — One-Button Reflex Game | `product` | `active` | ✅ (`order: 3`) | — | translation of `button-trick.md` | ✅ 2026-11-29 |
-| `kovan` | Kovan — Yapay Zekâ Ajanları için Terminal | `open-source` | `active` (pre-1.0 open beta, signed and notarized releases on GitHub) | ✅ (`order: 4`) | — | Kovan repository (`github.com/ulascanerturk/kovan`) README and design documents | ✅ 2026-12-10 |
-| `en/kovan` | Kovan — A Terminal for AI Coding Agents | `open-source` | `active` | ✅ (`order: 4`) | — | translation of `kovan.md` | ✅ 2026-12-10 |
+| `kovan` | Kovan — macOS için Yapay Zekâ Kodlama Terminali | `open-source` | `active` (pre-1.0 open beta, signed and notarized releases on GitHub) | ✅ (`order: 4`) | — | Kovan repository (`github.com/ulascanerturk/kovan`) README and design documents; Kovan's positioning note | ✅ 2026-12-10, positioning 2026-12-13 |
+| `en/kovan` | Kovan — AI Coding Terminal for macOS | `open-source` | `active` | ✅ (`order: 4`) | — | translation of `kovan.md` (screenshots left out) | ✅ 2026-12-10, positioning 2026-12-13 |
 
 Kovan (lead, 2026-12-10): the first `open-source` entry. Links: the GitHub repository and its Releases
 page. Cover `src/assets/projects/kovan.png` — the Kovan app icon centred on a 1200×630 dark canvas
 (`#0E0F12`), rendered with ImageMagick `-strip` (only `IHDR`/`IDAT`/`IEND` chunks); one image for both
 languages (no text in it). Kovan's update feed (Sparkle appcast) is a static file of this site:
 `public/projeler/kovan/appcast.xml` → `/projeler/kovan/appcast.xml`, replaced by every Kovan release.
+
+Kovan positioning (lead, 2026-12-13): category "AI coding terminal for macOS" — titles, summaries, the
+slogan ("Kodlama ajanların, hesapların ve projelerin tek terminalde." / "Your coding agents. Your
+accounts. One terminal."), Problem, the six feature groups, Install and "Gizlilik ve denetim" / "Privacy
+and control" come from Kovan's positioning note; Faz 3 features (panes, Changes pane, account filter,
+experimental local model profiles, the `kovan` command) are named as part of 0.2.0. `disclaimer`: Kovan
+is not affiliated with the providers of the coding agents it supports. "İndir" / "Download" →
+`releases/latest`. Images (real app screenshots with invented demo data, Turkish UI; metadata stripped
+with ImageMagick `-strip`, only `IHDR`/`IDAT`/`IEND`): Turkish cover `kovan.png` = the 1200×630 share
+image with the Turkish slogan; English cover `kovan-en.png` = the former app-icon image until English
+images exist; `kovan-uygulama-ekrani.png` and `kovan-bolunmus-ekran.png` (1600×1000) only in the Turkish
+body — the first project page with Markdown body images.
 
 All three apps have public App Store and Google Play listings, verified 2026-12-04. Both
 languages use the same two `links` URLs per app. The public release is recorded in the
