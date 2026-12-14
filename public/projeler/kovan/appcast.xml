@@ -3,6 +3,18 @@
     <channel>
         <title>Kovan</title>
         <item>
+            <title>0.2.1</title>
+            <pubDate>Mon, 14 Dec 2026 08:23:13 +0000</pubDate>
+            <sparkle:version>8</sparkle:version>
+            <sparkle:shortVersionString>0.2.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[**New**
+- **Assistant autopilot (experimental).** Turn on the Autopilot chip above the assistant's message box and tell the assistant what to look after. It then reads every terminal, answers the approvals your agents wait for and types prompts into them — the answer to a question, the go-ahead for a step, the next task from your roadmap — and wakes by itself when an agent waits for you or finishes its turn. Everything it does is listed in the conversation. Autopilot is off by default and off again each time Kovan starts. Text in a terminal can mislead it, and approving by key press depends on your CLI's prompt, so watch what it does.
+]]></description>
+            <enclosure url="https://github.com/ulascanerturk/kovan/releases/download/v0.2.1/Kovan-0.2.1.dmg" length="16475550" type="application/octet-stream" sparkle:edSignature="OpgL4VIQV12BC9Kv3bgX5fSZ+dKXpLZpEW1gKuPQ8IG9cV8Sz+X5g5EgEjGBLzRSpmJIWlpWcWAYK61QK7UZCQ=="/>
+        </item>
+        <item>
             <title>0.2.0</title>
             <pubDate>Sun, 13 Dec 2026 21:26:36 +0000</pubDate>
             <sparkle:version>7</sparkle:version>
@@ -33,23 +45,6 @@
 - **Long messages stay visible.** The assistant's message box grows up to ten lines and keeps the line you are typing in view.
 ]]></description>
             <enclosure url="https://github.com/ulascanerturk/kovan/releases/download/v0.1.4/Kovan-0.1.4.dmg" length="15235597" type="application/octet-stream" sparkle:edSignature="+7eoJo2CyQXPlrHIy9NQ4eFE1Zqp9bV5e+gypkqriA6/BQWFQ8gaQDB9zJv3aPqe9hgEzY1r+80vyGoSpnf9Bw=="/>
-        </item>
-        <item>
-            <title>0.1.3</title>
-            <pubDate>Thu, 10 Dec 2026 23:40:49 +0000</pubDate>
-            <sparkle:version>5</sparkle:version>
-            <sparkle:shortVersionString>0.1.3</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[**New**
-- **Hide the side panels.** Show or hide the sidebar and the right panel with the title bar buttons, ⌘0 / ⌥⌘I or the View menu; Kovan remembers your choice.
-- **An assistant of its own.** The side assistant runs with an account and a model you choose for it, apart from the terminal tabs; switching tabs or groups keeps the conversation. With Context on, it reads the tab in front — the terminal's recent output, scrollback included, or the open document — with key and token shapes masked first. Codex accounts work too.
-- **Two tabs side by side.** ⌘D shows two tabs of a group side by side, ⌘⇧D one above the other: two terminals, or a terminal and a file opened from the Explorer. Drag the divider; click a pane to type in it.
-
-**Fixed**
-- ⌘0 hides and shows the sidebar again.
-]]></description>
-            <enclosure url="https://github.com/ulascanerturk/kovan/releases/download/v0.1.3/Kovan-0.1.3.dmg" length="15201651" type="application/octet-stream" sparkle:edSignature="BdES9gAv4Z5wCH+kCoaU/AhSYpdqdwMLbTFwvm4p+bj4Hks4u5q8ysSEclgfJSNHF35IUD3j4MSIsXTCD7XdBw=="/>
         </item>
     </channel>
 </rss>
