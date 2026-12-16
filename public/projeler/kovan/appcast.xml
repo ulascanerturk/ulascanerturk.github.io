@@ -3,6 +3,31 @@
     <channel>
         <title>Kovan</title>
         <item>
+            <title>0.3.0</title>
+            <pubDate>Wed, 16 Dec 2026 00:10:04 +0000</pubDate>
+            <sparkle:version>9</sparkle:version>
+            <sparkle:shortVersionString>0.3.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[**New**
+- **Browser pane.** ⌥⌘B opens a browser next to the terminal, and every link you click in a terminal opens there. Each session has its own browser whose cookies and storage live in memory only and are gone when it closes.
+- **Agents can use the browser.** With `kovan browser open | snapshot | click | fill | wait | close` an agent opens your dev server in the pane, reads the page, clicks and fills in forms. It works only on pages served from this Mac, never on a site you browse there. `kovan skill browser` prints a ready skill text.
+- **Kovan's tools over MCP.** `kovan mcp` offers the same commands as MCP tools, which also works from inside Codex's sandbox. Agents you start from Kovan get it at launch — a box in the account profile, on by default; nothing is written into the CLI's configuration.
+- **Worktrees.** The launcher can open an agent in a new git worktree beside the repository. A project's setup and cleanup scripts run in the terminal, only after you approved their text. A worktree that is merged and clean is marked in the sidebar and removed only when you ask.
+- **Android device pane.** ⌘K → "Start emulator" runs an Android emulator without a window and shows its screen in a pane next to your terminal: click, drag, scroll and type on it.
+- **iOS simulator pane (experimental).** Off by default; turn it on in the View menu. A simulator started from ⌘K then boots without a window and shows in a pane, and ⌘K shuts it down again. It needs Xcode and relies on parts of Xcode that Apple does not document, so a new Xcode version can break it — checked with Xcode 27.3.
+- **Device tools for agents (optional).** Two boxes in the account profile give an agent the MobileBuildMCP and mobile-mcp servers at launch, with their telemetry switched off. They are third-party tools fetched with `npx` each time; both boxes are off by default.
+- **Account limits.** The status bar shows the five-hour session limit of the account in use, the inspector a bar for every limit your CLI reports, and "All account limits" in the sidebar lists every account at a glance. Kovan reads what Claude Code and Codex report and asks no provider.
+- **Diagnostic bundle.** Help → Create Diagnostic Bundle… writes one text you can read, copy or save when something goes wrong: versions, counts and Kovan's own log lines — no account names, directories or prompts. Kovan sends it nowhere.
+
+**Fixed**
+- Kovan could quit unexpectedly after a tab had been used for a long time — while typing in it or when restarting its session.
+- Local model sessions stopped with a small context window: Kovan now tells the CLIs the model and its window, and warns when the server loaded the model with less than 32,000 tokens.
+- `kovan` commands run from a Codex agent's shell now say that the sandbox blocked them instead of failing without a reason.
+]]></description>
+            <enclosure url="https://github.com/ulascanerturk/kovan/releases/download/v0.3.0/Kovan-0.3.0.dmg" length="17428334" type="application/octet-stream" sparkle:edSignature="oBSc/IBvVfRe7pEmAQXP9z+R9tjqwV48ZIcXAsExdDwJDsxq/RVgNzvsqQl1nMwbfK17JIqrWkvIUbnbh2OLCA=="/>
+        </item>
+        <item>
             <title>0.2.1</title>
             <pubDate>Mon, 14 Dec 2026 08:23:13 +0000</pubDate>
             <sparkle:version>8</sparkle:version>
@@ -31,20 +56,6 @@
 - **The `kovan` command.** Scripts and agents in a Kovan terminal can open a tab or a pane next to them, send a notification and set the tab's purpose — `kovan new`, `kovan notify`, `kovan purpose`, `kovan status`. A command acts only for the session it runs in.
 ]]></description>
             <enclosure url="https://github.com/ulascanerturk/kovan/releases/download/v0.2.0/Kovan-0.2.0.dmg" length="16398937" type="application/octet-stream" sparkle:edSignature="Z1Z/ywpYXjpT/vrBovNh98Auu6rXyTPj8rFPasOpTdKcRUUitLnihFKplWXyidWFnIJqKFLvaHm5SZ9v6IJZCQ=="/>
-        </item>
-        <item>
-            <title>0.1.4</title>
-            <pubDate>Fri, 11 Dec 2026 20:40:52 +0000</pubDate>
-            <sparkle:version>6</sparkle:version>
-            <sparkle:shortVersionString>0.1.4</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[**Fixed**
-- **Assistant models.** A Codex account in the assistant lists the models your Codex CLI offers; the outdated GPT-5 entry that Codex rejected is gone.
-- **Assistant replies sooner.** The assistant starts with read-only tools and without your MCP servers, and reads less of the terminal (the last 1,000 lines). While it works you see how long it has been running and what it is doing — reading a file, searching, running a command.
-- **Long messages stay visible.** The assistant's message box grows up to ten lines and keeps the line you are typing in view.
-]]></description>
-            <enclosure url="https://github.com/ulascanerturk/kovan/releases/download/v0.1.4/Kovan-0.1.4.dmg" length="15235597" type="application/octet-stream" sparkle:edSignature="+7eoJo2CyQXPlrHIy9NQ4eFE1Zqp9bV5e+gypkqriA6/BQWFQ8gaQDB9zJv3aPqe9hgEzY1r+80vyGoSpnf9Bw=="/>
         </item>
     </channel>
 </rss>
