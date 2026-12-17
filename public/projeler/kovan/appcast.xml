@@ -3,6 +3,23 @@
     <channel>
         <title>Kovan</title>
         <item>
+            <title>0.4.0</title>
+            <pubDate>Thu, 17 Dec 2026 04:52:35 +0000</pubDate>
+            <sparkle:version>10</sparkle:version>
+            <sparkle:shortVersionString>0.4.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[**New**
+- **Remote machines.** File → Remote Machines… saves the machines you reach over SSH as profiles: name, machine, user, port, key file, and a directory or command to start with. "Connect" or ⌘K → "SSH: connect to …" opens a tab that runs your own `ssh`. Kovan stores no password and no key — when `ssh` needs one, it asks in the tab. Host names from your `~/.ssh/config` are offered as profiles with one click.
+- **Connect at launch, reconnect after a drop.** Two boxes per profile, both off by default. With the first, the machine's tab connects when Kovan starts. With the second, a connection that failed or dropped is tried again — up to five times, with a countdown in the tab and "Connect now" and "Stop" beside it. A session you end yourself is not reconnected.
+- **Find, wherever the keyboard is.** ⌘F, ⌘G, ⇧⌘G and ⌘E now search the tab in front: a file opened from the Explorer with a single click, or the terminal while the keyboard is in the sidebar or the right panel. Edit → Find… works in editor tabs too.
+
+**Fixed**
+- The buttons of the editor's find box and its folding arrows were empty squares.
+]]></description>
+            <enclosure url="https://github.com/ulascanerturk/kovan/releases/download/v0.4.0/Kovan-0.4.0.dmg" length="17692535" type="application/octet-stream" sparkle:edSignature="o37ZZEl/VkxClFCJbHcZJny9wAjMLrsMgQpxk7PcIw0+MkTOPitxhoDm9olNbl9cZSbnL3LEPvltCk6YSKRwBw=="/>
+        </item>
+        <item>
             <title>0.3.0</title>
             <pubDate>Wed, 16 Dec 2026 00:10:04 +0000</pubDate>
             <sparkle:version>9</sparkle:version>
@@ -38,24 +55,6 @@
 - **Assistant autopilot (experimental).** Turn on the Autopilot chip above the assistant's message box and tell the assistant what to look after. It then reads every terminal, answers the approvals your agents wait for and types prompts into them — the answer to a question, the go-ahead for a step, the next task from your roadmap — and wakes by itself when an agent waits for you or finishes its turn. Everything it does is listed in the conversation. Autopilot is off by default and off again each time Kovan starts. Text in a terminal can mislead it, and approving by key press depends on your CLI's prompt, so watch what it does.
 ]]></description>
             <enclosure url="https://github.com/ulascanerturk/kovan/releases/download/v0.2.1/Kovan-0.2.1.dmg" length="16475550" type="application/octet-stream" sparkle:edSignature="OpgL4VIQV12BC9Kv3bgX5fSZ+dKXpLZpEW1gKuPQ8IG9cV8Sz+X5g5EgEjGBLzRSpmJIWlpWcWAYK61QK7UZCQ=="/>
-        </item>
-        <item>
-            <title>0.2.0</title>
-            <pubDate>Sun, 13 Dec 2026 21:26:36 +0000</pubDate>
-            <sparkle:version>7</sparkle:version>
-            <sparkle:shortVersionString>0.2.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[**New**
-- **Split panes.** ⌘D splits the tab to the right and ⌘⇧D below, up to six panes. ⌘⇧⏎ zooms a pane, ⌥⌘← / ⌥⌘→ move between panes and ⌥⌘W closes one. Your layout comes back when Kovan reopens.
-- **Changes pane.** ⌥⌘G opens the git diff of the terminal's working directory next to it — read-only, unified or side by side. Files the session's agent touched are marked.
-- **Comment on diff lines.** Leave comments on lines in the Changes pane and send them to the agent as one prompt: right away when it waits at its prompt, queued while it is working, and you can take them back.
-- **Context in the sidebar.** Each session row shows the size of its diff and the ports it listens on. The open pull request of the branch is optional (off by default) and comes from your own `gh`.
-- **Filter by account.** Show only the sessions of the accounts you pick — in the sidebar, in ⌘K and for ⌘1…9. Sessions waiting for you and new sessions stay visible.
-- **Local models (experimental).** An account profile can use Ollama or LM Studio on this Mac instead of a cloud account: Claude Code through its Anthropic-compatible endpoint, Codex with `--oss`. Kovan reads the model list from the local server only.
-- **The `kovan` command.** Scripts and agents in a Kovan terminal can open a tab or a pane next to them, send a notification and set the tab's purpose — `kovan new`, `kovan notify`, `kovan purpose`, `kovan status`. A command acts only for the session it runs in.
-]]></description>
-            <enclosure url="https://github.com/ulascanerturk/kovan/releases/download/v0.2.0/Kovan-0.2.0.dmg" length="16398937" type="application/octet-stream" sparkle:edSignature="Z1Z/ywpYXjpT/vrBovNh98Auu6rXyTPj8rFPasOpTdKcRUUitLnihFKplWXyidWFnIJqKFLvaHm5SZ9v6IJZCQ=="/>
         </item>
     </channel>
 </rss>
