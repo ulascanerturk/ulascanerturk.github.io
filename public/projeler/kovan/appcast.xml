@@ -3,6 +3,18 @@
     <channel>
         <title>Kovan</title>
         <item>
+            <title>0.4.1</title>
+            <pubDate>Fri, 18 Dec 2026 03:06:41 +0000</pubDate>
+            <sparkle:version>11</sparkle:version>
+            <sparkle:shortVersionString>0.4.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[**Fixed**
+- Text with Turkish or other non-ASCII letters was garbled when copied with `pbcopy` in a Kovan session — by you or by an agent — and showed as byte codes when pasted into the shell. It happened on Macs whose language and region have no matching locale, for example English in Türkiye: sessions were started with a `LANG` that macOS does not have. Sessions now get a UTF-8 locale that exists. Tabs opened after the update have the fix; restart Kovan to renew the open ones.
+]]></description>
+            <enclosure url="https://github.com/ulascanerturk/kovan/releases/download/v0.4.1/Kovan-0.4.1.dmg" length="17693317" type="application/octet-stream" sparkle:edSignature="aly6jEhcOd6olTeauujCHUtrd+1m8PM6haG1tTVhXx69adwPAUavgo6ko3ublpPo3uBFsQQ4MYO46A4mLKjxDw=="/>
+        </item>
+        <item>
             <title>0.4.0</title>
             <pubDate>Thu, 17 Dec 2026 04:52:35 +0000</pubDate>
             <sparkle:version>10</sparkle:version>
@@ -43,18 +55,6 @@
 - `kovan` commands run from a Codex agent's shell now say that the sandbox blocked them instead of failing without a reason.
 ]]></description>
             <enclosure url="https://github.com/ulascanerturk/kovan/releases/download/v0.3.0/Kovan-0.3.0.dmg" length="17428334" type="application/octet-stream" sparkle:edSignature="oBSc/IBvVfRe7pEmAQXP9z+R9tjqwV48ZIcXAsExdDwJDsxq/RVgNzvsqQl1nMwbfK17JIqrWkvIUbnbh2OLCA=="/>
-        </item>
-        <item>
-            <title>0.2.1</title>
-            <pubDate>Mon, 14 Dec 2026 08:23:13 +0000</pubDate>
-            <sparkle:version>8</sparkle:version>
-            <sparkle:shortVersionString>0.2.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[**New**
-- **Assistant autopilot (experimental).** Turn on the Autopilot chip above the assistant's message box and tell the assistant what to look after. It then reads every terminal, answers the approvals your agents wait for and types prompts into them — the answer to a question, the go-ahead for a step, the next task from your roadmap — and wakes by itself when an agent waits for you or finishes its turn. Everything it does is listed in the conversation. Autopilot is off by default and off again each time Kovan starts. Text in a terminal can mislead it, and approving by key press depends on your CLI's prompt, so watch what it does.
-]]></description>
-            <enclosure url="https://github.com/ulascanerturk/kovan/releases/download/v0.2.1/Kovan-0.2.1.dmg" length="16475550" type="application/octet-stream" sparkle:edSignature="OpgL4VIQV12BC9Kv3bgX5fSZ+dKXpLZpEW1gKuPQ8IG9cV8Sz+X5g5EgEjGBLzRSpmJIWlpWcWAYK61QK7UZCQ=="/>
         </item>
     </channel>
 </rss>
