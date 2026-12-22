@@ -3,6 +3,27 @@
     <channel>
         <title>Kovan</title>
         <item>
+            <title>0.5.0</title>
+            <pubDate>Mon, 21 Dec 2026 23:54:49 +0000</pubDate>
+            <sparkle:version>12</sparkle:version>
+            <sparkle:shortVersionString>0.5.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[**New**
+- **The autopilot approves only what its rules allow.** Each tab group has a rule set (the group's menu → Autopilot rule): Ask only, Read, Safe development, or Unrestricted. The assistant's model no longer decides what may be approved by itself; a request outside the rules stays with you, and the conversation says which rule held it back. **Every group starts on "Ask only", also the ones you already have** — if you used the autopilot before, it approves nothing until you choose a rule set.
+- **Autopilot rules screen.** "Edit Rules…" in the same menu: the exact commands the autopilot may approve, each project file they name pinned by a digest of its content, extra protected paths, and a per-command permission for Codex, where approving means running outside the sandbox.
+- **Pause, stop, budget.** Pause the autopilot for one group while the others go on; File → Stop Autopilot (⌃⌘.) turns it off at once and drops the prompts it had queued. Each group has a budget per instruction — 30 automatic turns and 60 minutes unless you change it — and pauses when it is used up.
+- **Decision log, off by default.** One line per autopilot decision: time, tool, rule and outcome. No command text, paths or names. Kept 30 days; you can delete or export it; Kovan sends it nowhere.
+- **The approval card shows the whole command**, multi-line ones included.
+- The autopilot is still experimental. It is covered by automated tests; it has not had a full hands-on pass with the real CLIs, and its latest changes have not been reviewed independently yet. See the README before relying on it.
+
+**Fixed**
+- Codex tabs opened after the first one of the same account could lose their status and approval cards. Kovan now starts Codex without its shared background server.
+- An approval card could close when another call of the same tool finished. It now closes only with its own call.
+]]></description>
+            <enclosure url="https://github.com/ulascanerturk/kovan/releases/download/v0.5.0/Kovan-0.5.0.dmg" length="18520595" type="application/octet-stream" sparkle:edSignature="VJ5MImRfT+ffK97KM8CG9YnO+OE4IQwnuwR2ZRZgLmsWjpdqw6kATk+gx4mVGJZdcChkqSXQIWc4alCBsx+iBA=="/>
+        </item>
+        <item>
             <title>0.4.1</title>
             <pubDate>Fri, 18 Dec 2026 03:06:41 +0000</pubDate>
             <sparkle:version>11</sparkle:version>
@@ -30,31 +51,6 @@
 - The buttons of the editor's find box and its folding arrows were empty squares.
 ]]></description>
             <enclosure url="https://github.com/ulascanerturk/kovan/releases/download/v0.4.0/Kovan-0.4.0.dmg" length="17692535" type="application/octet-stream" sparkle:edSignature="o37ZZEl/VkxClFCJbHcZJny9wAjMLrsMgQpxk7PcIw0+MkTOPitxhoDm9olNbl9cZSbnL3LEPvltCk6YSKRwBw=="/>
-        </item>
-        <item>
-            <title>0.3.0</title>
-            <pubDate>Wed, 16 Dec 2026 00:10:04 +0000</pubDate>
-            <sparkle:version>9</sparkle:version>
-            <sparkle:shortVersionString>0.3.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[**New**
-- **Browser pane.** ⌥⌘B opens a browser next to the terminal, and every link you click in a terminal opens there. Each session has its own browser whose cookies and storage live in memory only and are gone when it closes.
-- **Agents can use the browser.** With `kovan browser open | snapshot | click | fill | wait | close` an agent opens your dev server in the pane, reads the page, clicks and fills in forms. It works only on pages served from this Mac, never on a site you browse there. `kovan skill browser` prints a ready skill text.
-- **Kovan's tools over MCP.** `kovan mcp` offers the same commands as MCP tools, which also works from inside Codex's sandbox. Agents you start from Kovan get it at launch — a box in the account profile, on by default; nothing is written into the CLI's configuration.
-- **Worktrees.** The launcher can open an agent in a new git worktree beside the repository. A project's setup and cleanup scripts run in the terminal, only after you approved their text. A worktree that is merged and clean is marked in the sidebar and removed only when you ask.
-- **Android device pane.** ⌘K → "Start emulator" runs an Android emulator without a window and shows its screen in a pane next to your terminal: click, drag, scroll and type on it.
-- **iOS simulator pane (experimental).** Off by default; turn it on in the View menu. A simulator started from ⌘K then boots without a window and shows in a pane, and ⌘K shuts it down again. It needs Xcode and relies on parts of Xcode that Apple does not document, so a new Xcode version can break it — checked with Xcode 27.3.
-- **Device tools for agents (optional).** Two boxes in the account profile give an agent the MobileBuildMCP and mobile-mcp servers at launch, with their telemetry switched off. They are third-party tools fetched with `npx` each time; both boxes are off by default.
-- **Account limits.** The status bar shows the five-hour session limit of the account in use, the inspector a bar for every limit your CLI reports, and "All account limits" in the sidebar lists every account at a glance. Kovan reads what Claude Code and Codex report and asks no provider.
-- **Diagnostic bundle.** Help → Create Diagnostic Bundle… writes one text you can read, copy or save when something goes wrong: versions, counts and Kovan's own log lines — no account names, directories or prompts. Kovan sends it nowhere.
-
-**Fixed**
-- Kovan could quit unexpectedly after a tab had been used for a long time — while typing in it or when restarting its session.
-- Local model sessions stopped with a small context window: Kovan now tells the CLIs the model and its window, and warns when the server loaded the model with less than 32,000 tokens.
-- `kovan` commands run from a Codex agent's shell now say that the sandbox blocked them instead of failing without a reason.
-]]></description>
-            <enclosure url="https://github.com/ulascanerturk/kovan/releases/download/v0.3.0/Kovan-0.3.0.dmg" length="17428334" type="application/octet-stream" sparkle:edSignature="oBSc/IBvVfRe7pEmAQXP9z+R9tjqwV48ZIcXAsExdDwJDsxq/RVgNzvsqQl1nMwbfK17JIqrWkvIUbnbh2OLCA=="/>
         </item>
     </channel>
 </rss>
