@@ -2,7 +2,8 @@
 # kaynak: Kovan repository (github.com/ulascanerturk/kovan) README and design documents; English
 # translation of ../kovan.md. Language-neutral fields (kind, status, featured, order, period) must
 # match the Turkish entry. Translation approved by the lead on 2026-12-10; positioning update on
-# 2026-12-13; English cover and screenshots (English UI, same demo data) on 2026-12-14.
+# 2026-12-13; English cover and screenshots (English UI, same demo data) on 2026-12-14; supervised
+# automation paragraph on 2026-12-23.
 title: 'Kovan — AI Coding Terminal for macOS'
 summary: 'Run Claude Code and Codex CLI across projects, accounts, and models in Kovan, an open-source native macOS terminal.'
 kind: open-source
@@ -56,6 +57,12 @@ your own command-line tools and your own accounts.
 
 Local model profiles with Ollama or LM Studio are supported as an experiment. Scripts and agents
 inside a terminal can open a new tab or pane and send a notification with the `kovan` command.
+
+**Supervised automation (experimental).** Give the side assistant an instruction and turn on
+autopilot: it watches your agents, types the next prompt and approves only what the tab group's
+rules allow; the rest waits for you. It is off by default and approves nothing until you choose a
+rule set. You can pause it for one group or stop it all at once. While it is on, the text in your
+terminals goes to the provider of the account you chose for the assistant.
 
 ![Kovan main window: on the left the account filter badges and project tab groups; in the middle a rate-limiting fix in a Claude Code session and an approval card waiting for git push; on the right the model, account, context window and the automatically detected purpose.](../../../assets/projects/kovan-app-screen.png)
 

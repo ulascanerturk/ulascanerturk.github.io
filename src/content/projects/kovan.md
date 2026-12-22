@@ -1,7 +1,7 @@
 ---
 # kaynak: Kovan deposu (github.com/ulascanerturk/kovan) README ve tasarım belgeleri; konumlandırma ve
 # görseller Kovan'ın konumlandırma notundan; metin lead tarafından onaylandı: 2026-12-10, konumlandırma
-# güncellemesi 2026-12-13
+# güncellemesi 2026-12-13, denetimli otomasyon paragrafı 2026-12-23
 title: 'Kovan — macOS için Yapay Zekâ Kodlama Terminali'
 summary: 'Claude Code ve Codex CLI oturumlarını farklı proje, hesap ve modellerle yöneten açık kaynak macOS terminali.'
 kind: open-source
@@ -56,6 +56,12 @@ araçlarınla ve kendi hesaplarınla çalışırsın.
 
 Ollama ya da LM Studio ile yerel model profilleri deneysel olarak destekleniyor. Terminalin içindeki
 betikler ve ajanlar `kovan` komutuyla yeni sekme ya da bölme açıp bildirim gönderebiliyor.
+
+**Denetimli otomasyon (deneysel).** Yan asistana bir talimat verip otopilotu açtığında asistan
+ajanlarını izler, sıradaki istemi yazar ve yalnızca sekme grubunun kurallarının izin verdiği
+onayları verir; gerisi seni bekler. Varsayılan olarak kapalıdır ve sen kural seçene dek hiçbir şeyi
+onaylamaz. Bir grup için duraklatabilir ya da tümünü bir kerede durdurabilirsin. Açıkken
+terminallerindeki metin, asistan için seçtiğin hesabın sağlayıcısına gider.
 
 ![Kovan ana penceresi: solda hesaba göre süzme rozetleri ve proje sekme grupları; ortada Claude Code oturumunda bir hata düzeltmesi ve git push için bekleyen onay kartı; sağda model, hesap, bağlam penceresi ve otomatik algılanan amaç.](../../assets/projects/kovan-uygulama-ekrani.png)
 
